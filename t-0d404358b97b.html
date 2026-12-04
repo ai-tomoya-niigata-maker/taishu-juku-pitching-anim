@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボールが抜ける方向に蓋をする（動く図）</title>
+<style>
+  :root{--navy:#0a1830;--panel:#0f2244;--gold:#e0b040;--red:#ff6b5e;--text:#eef2f9;--mute:#8fa3c4;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--navy);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px;color:var(--gold)}
+  .sub{color:var(--mute);font-size:13px;margin:0 0 16px}
+  .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grp .lb{font-size:12px;color:var(--mute);margin-right:2px}
+  button{background:#16305c;color:var(--text);border:1px solid #2b4a7c;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#1d3d74}
+  button.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+  input[type=range]{width:220px;accent-color:var(--gold)}
+  .scene{background:#0c1d3a;border:1px solid #1d3560;border-radius:14px;padding:12px;margin-bottom:16px}
+  .scene h2{font-size:16px;margin:0 0 8px}
+  .scene h2.lid{color:var(--gold)} .scene h2.nolid{color:var(--red)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pn .cap{font-size:12px;color:var(--mute);margin:0 0 4px}
+  svg{width:100%;height:auto;display:block}
+  .u{cursor:grab;touch-action:none;user-select:none}
+  ol.st{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  ol.st li{font-size:13px;padding:8px 10px;border-radius:8px;background:#102548;border:1px solid #1d3560;color:#5d7399;transition:.25s}
+  ol.st li b{display:block;font-size:11px;letter-spacing:.05em}
+  ol.st li.on{color:var(--text);border-color:var(--gold)}
+  .nolidscene ol.st li.on{border-color:var(--red)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--mute);margin:4px 0 10px}
+  .legend i{display:inline-block;width:22px;height:10px;border-radius:5px;vertical-align:middle;margin-right:6px}
+  .note{font-size:12px;color:var(--mute);margin-top:6px}
+  @media (max-width:760px){.row{grid-template-columns:1fr} ol.st{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ボールが抜ける方向に、二本指で蓋をする</h1>
+  <p class="sub">体修塾BCA｜ボールと指の関係（主にストレート。回転をかける全球種に応用）</p>
+
+  <div class="ctrl">
+    <div class="grp"><span class="lb">腕の高さ</span><span id="formBtns"></span></div>
+    <div class="grp"><span class="lb">表示</span><span id="modeBtns"></span></div>
+    <div class="grp"><span class="lb">指の表示</span><span id="styleBtns"></span></div>
+    <div class="grp"><span class="lb">ジャイロ角度（蓋なしの最終）</span><input id="gyr" type="range" min="0" max="60" value="45"><span id="gyV" class="lb">45°</span></div>
+    <div class="grp"><span class="lb">視点</span><span id="viewBtns"></span></div>
+    <div class="grp"><span class="lb">側屈（＋左／−右）</span><input id="flex" type="range" min="-45" max="75" value="40"><span id="flexV" class="lb"></span></div>
+    <div class="grp">
+      <button id="play">一時停止</button>
+      <button id="prev">◀ コマ戻し</button>
+      <button id="next">コマ送り ▶</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="時間">
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#e0b040"></i>ボールが抜ける方向（体の中心＝胸鎖関節から外へ。両肩を結んだライン上）</span>
+    <span><i style="background:#f0d9a0;border:1px solid #b88a28"></i>人差し指・中指の指先（蓋）。手の甲も表示</span>
+  </div>
+
+  <div id="stage"></div>
+
+  <p class="note">・見る向き：投手の後ろから。時計は右投手の回転方向（抜ける方向＝回転方向）。<br>
+  ・アンダー3:30は仮の数値です。<br>
+  ・球速と肘の故障リスクは比例します。痛みや違和感があるときは、練習の前に医療機関へ。</p>
+</div>
+
+<script>
+const FORMS={
+  over :{name:'オーバー',          h:12,m:30, flex:60},
+  three:{name:'スリークォーター',  h:1, m:30, flex:40},
+  side :{name:'サイド',            h:2, m:30, flex:0},
+  under:{name:'アンダー（仮）',    h:3, m:30, flex:-15},
+};
+const ST=[0,0.3,0.5,0.8];
+const LIDTXT=['体の中心から外へ、ボールが抜ける方向（両肩のライン上）','その方向に、人差し指・中指で蓋をする','エネルギーが捕手側へ導かれる','回転数↑　ホップ成分↑'];
+const NOLIDTXT=['体の中心から外へ、ボールが抜ける方向（両肩のライン上）','蓋が、抜ける方向からずれている','すっぽ抜け','「抜ける」と分かって、肘を抜いて引っ掛ける → ジャイロ角度↑　肘の負担↑'];
+
+let form='three', mode='both', playing=true, acc=0, last=performance.now();
+const T=9000, HOLD=2200;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const angleOf=f=>((f.h%12)+f.m/60)*30;
+const clock=f=>f.h+':'+String(f.m).padStart(2,'0');
+
+const SEAM=(()=>{const b=0.4,pts=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI;pts.push([(1-b)*Math.cos(t)+b*Math.cos(3*t),(1-b)*Math.sin(t)-b*Math.sin(3*t),2*Math.sqrt(b*(1-b))*Math.sin(2*t)]);}return pts;})();
+let fstyle='hand', GY=45;
+const gyroAt=(lid,t)=>lid?0:GY*(Math.PI/180)*ease(clamp((t-0.3)/0.3));
+function ball(r,phi,op,gy){
+  gy=gy||0; const cg=Math.cos(gy), sg=Math.sin(gy);
+  // 4シーム回転：スピン軸＝縫い目曲線のz軸（図では横向き）。1回転で縫い目が4回、赤道を横切る。
+  let s=`<circle r="${r}" fill="#f7f3ea" opacity="${op}"/>`;
+  const cf=Math.cos(phi),sf=Math.sin(phi);
+  let run=[];
+  const flush=()=>{ if(run.length>1){const d='M'+run.join('L');
+    s+=`<path d="${d}" fill="none" stroke="#d94a3a" stroke-width="${(r*0.07).toFixed(2)}" stroke-linecap="round" opacity="${op}"/>`+
+       `<path d="${d}" fill="none" stroke="#a92d20" stroke-width="${(r*0.17).toFixed(2)}" stroke-dasharray="${(r*0.03).toFixed(2)} ${(r*0.08).toFixed(2)}" opacity="${(op*0.5).toFixed(2)}"/>`;} run=[];};
+  SEAM.forEach(([X,Y,Z])=>{const sy=X*cf+Y*sf, w0=-X*sf+Y*cf, sx=Z*cg+w0*sg, w=-Z*sg+w0*cg; if(w>0.02) run.push((sx*r).toFixed(1)+','+(sy*r).toFixed(1)); else flush();});
+  flush();
+  return s+`<circle r="${r}" fill="none" stroke="#bdb39b" stroke-width="1.5" opacity="${op}"/>`;
+}
+function arrow(y0,y1,w,color,op){
+  const len=Math.abs(y1-y0); if(len<3) return '';
+  const dir=y1<y0?-1:1, hl=w*2.6, yb=y0+dir*Math.max(0,len-hl);
+  return `<g opacity="${op}"><line x1="0" y1="${y0}" x2="0" y2="${yb}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`+
+         `<polygon points="${-w*1.5},${yb} ${w*1.5},${yb} 0,${y1}" fill="${color}"/></g>`;
+}
+function lidBar(seg,th,gap,cx,cy,glow){
+  const st=`fill="#f0d9a0" stroke="${glow?'#ffe28a':'#b88a28'}" stroke-width="${glow?4:2}"`;
+  return `<rect x="${cx-gap/2-seg}" y="${cy-th/2}" width="${seg}" height="${th}" rx="${th/2}" ${st}/>`+
+         `<rect x="${cx+gap/2}" y="${cy-th/2}" width="${seg}" height="${th}" rx="${th/2}" ${st}/>`;
+}
+const TXT='font-family="Hiragino Sans,sans-serif" style="paint-order:stroke;stroke:#0f2244;stroke-width:4px;stroke-linejoin:round"';
+function P(cx,cy,a,x,y){const r=a*Math.PI/180;return [cx+x*Math.cos(r)-y*Math.sin(r), cy+x*Math.sin(r)+y*Math.cos(r)];}
+
+function dial(a){
+  let s=`<circle cx="260" cy="260" r="212" fill="none" stroke="#2b4a7c" stroke-width="2"/>`;
+  for(let i=0;i<12;i++){
+    const th=i*30*Math.PI/180, big=i%3===0, r1=212, r2=big?192:200;
+    s+=`<line x1="${260+r1*Math.sin(th)}" y1="${260-r1*Math.cos(th)}" x2="${260+r2*Math.sin(th)}" y2="${260-r2*Math.cos(th)}" stroke="#4a6aa0" stroke-width="${big?3:1.5}"/>`;
+    s+=`<text x="${260+238*Math.sin(th)}" y="${260-238*Math.cos(th)}" text-anchor="middle" dominant-baseline="central" font-size="${big?20:14}" fill="${big?'#a9bddd':'#5d7399'}" font-family="Hiragino Sans,sans-serif">${i===0?12:i}</text>`;
+  }
+  return s+`<g transform="translate(260,260) rotate(${a})"><polygon points="0,-206 -10,-226 10,-226" fill="#e0b040"/></g>`;
+}
+
+function gyroInset(g){
+  const cx=452,cy=442,r=30,dg=g*180/Math.PI, ax=28*Math.cos(g), ay=28*Math.sin(g);
+  return `<g font-family="Hiragino Sans,sans-serif" text-anchor="middle"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0c1d3a" stroke="#2b4a7c" stroke-width="2"/>`+
+   `<line x1="${cx}" y1="${cy+r-4}" x2="${cx}" y2="${cy-r+10}" stroke="#5d7399" stroke-width="1.5" stroke-dasharray="3 3"/><polygon points="${cx-5},${cy-r+14} ${cx+5},${cy-r+14} ${cx},${cy-r+4}" fill="#8fa3c4"/>`+
+   `<line x1="${(cx-ax).toFixed(1)}" y1="${(cy+ay).toFixed(1)}" x2="${(cx+ax).toFixed(1)}" y2="${(cy-ay).toFixed(1)}" stroke="#e0b040" stroke-width="5" stroke-linecap="round"/>`+
+   `<text x="${cx}" y="${cy+r+16}" font-size="12" fill="#a9bddd">ジャイロ角度（上から）</text>`+
+   `<text x="${cx}" y="${cy+r+34}" font-size="17" font-weight="700" fill="${dg>1?'#ff6b5e':'#e0b040'}">${dg.toFixed(0)}°</text></g>`;
+}
+function handShape(glow,beta,ghost,gy){
+  gy=gy||0;
+  const st=ghost?'#e0b040':(glow?'#ffe28a':'#b88a28'), sw=glow?4:2.5;
+  const fill=ghost?'none':'#e8c9a5', fo=ghost?1:0.84, da=ghost?' stroke-dasharray="6 5"':'';
+  const at=`fill="${fill}" fill-opacity="${fo}" stroke="${st}" stroke-width="${sw}"${da}`;
+  let h=`<g transform="rotate(${beta} 0 185) scale(${Math.cos(gy).toFixed(3)} 1)" ${ghost?'opacity="0.65"':''}>`;
+  if(!ghost) h+=`<rect x="-42" y="180" width="84" height="190" ${at}/>`+
+    `<path d="M-62,72 Q-62,55 -46,55 L46,55 Q62,55 62,72 L44,188 L-44,188 Z" ${at}/>`+
+    `<circle cx="47" cy="68" r="14" ${at}/><circle cx="62" cy="88" r="12" ${at}/>`;
+  h+=`<rect x="-32" y="-116" width="30" height="190" rx="15" ${at}/><rect x="2" y="-116" width="30" height="190" rx="15" ${at}/>`;
+  return h+`</g>`;
+}
+function handSVG(lid,f,t){
+  const a=angleOf(f);
+  const ap=ease(clamp(t/0.3)), mp=ease(clamp((t-0.45)/0.45));
+  const phi=8*t+(lid?24*Math.max(0,t-0.3):0);
+  const gy=gyroAt(lid,t);
+  const tipTarget=lid?(fstyle==='hand'?-100:-92):-195;
+  const tip=205+(tipTarget-205)*ap;
+  const arOp=lid&&t>0.5?Math.max(0.35,1-(t-0.5)*2):1;
+  const bY=lid?0:-330*mp, bS=lid?1-0.55*mp:1;
+  let g='';
+  if(!lid){
+    for(let i=3;i>=1;i--){ if(mp>0.02) g+=`<g transform="translate(0,${bY+i*38*mp}) scale(${bS})">${ball(90,phi-i*0.3,0.12,gy)}</g>`; }
+  }
+  g+=`<g transform="translate(0,${bY}) scale(${bS})">${ball(90,phi,1,gy)}</g>`;
+  const glow=lid&&t>0.28&&t<0.7;
+  if(fstyle==='hand'){
+    if(!lid) g+=handShape(false,0,true,0);
+    g+=handShape(glow,lid?0:35,false,gy);
+  } else {
+    if(!lid) g+=`<g opacity="0.55">${lidBar(70,26,6,0,-103,false).replace(/fill="#f0d9a0"/g,'fill="none"').replace(/stroke="#b88a28"/g,'stroke="#e0b040" stroke-dasharray="6 5"')}</g>`;
+    g+=lid? lidBar(70,26,6,0,-103,glow) : lidBar(70,26,6,175,-103,false);
+  }
+  g+=arrow(205,tip,10,'#e0b040',arOp);
+  let s=`<svg viewBox="0 0 520 520" role="img" aria-label="手元のアップ"><rect width="520" height="520" fill="#0f2244" rx="14"/>`+dial(a)+
+        `<g transform="translate(260,260) rotate(${a})">${g}</g>`;
+  if(lid&&t>0.3){
+    const k=clamp((t-0.3)/0.15), p=P(260,260,a,0,-165);
+    s+=`<g opacity="${k}"><text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#ffe28a" ${TXT}>⊗ 捕手側へ</text></g>`;
+  }
+  if(!lid){
+    const p=P(260,260,a,0,-150);
+    s+=`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#e0b040" ${TXT}>ここに蓋</text>`;
+    if(t>0.55) s+=`<text x="260" y="500" text-anchor="middle" font-size="22" font-weight="700" fill="#ff6b5e" opacity="${clamp((t-0.55)/0.15)}" ${TXT}>すっぽ抜け</text>`;
+  } else if(t>0.8){
+    s+=`<text x="260" y="500" text-anchor="middle" font-size="22" font-weight="700" fill="#ffe28a" opacity="${clamp((t-0.8)/0.1)}" ${TXT}>回転数↑　ホップ成分↑</text>`;
+  }
+  if(fstyle==='hand'){const hp=P(260,260,a,lid?0:60,150); s+=`<text x="${hp[0]}" y="${hp[1]}" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#5a3d12" font-weight="700" font-family="Hiragino Sans,sans-serif">手の甲</text>`;}
+  s+=`<text x="20" y="34" font-size="22" font-weight="700" fill="#e0b040" font-family="Hiragino Sans,sans-serif">回転方向 ${clock(f)}</text>`+gyroInset(gy);
+  return s+`</svg>`;
+}
+
+function upperSVG_old(lid,f,t){
+  const a=angleOf(f), CX=190, CY=340;
+  const ap=ease(clamp(t/0.3)), mp=ease(clamp((t-0.45)/0.45));
+  const phi=8*t+(lid?24*Math.max(0,t-0.3):0);
+  const tipTarget=lid?-280:-345, tip=-12+(tipTarget+12)*ap;
+  const arOp=lid&&t>0.5?Math.max(0.35,1-(t-0.5)*2):1;
+  const bY=lid?-258:-258-130*mp, bS=lid?1-0.55*mp:1;
+  const skin='#3a5a94';
+  let g='';
+  g+=`<line x1="0" y1="90" x2="0" y2="-330" stroke="#8fa3c4" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.6"/>`;
+  g+=`<polygon points="0,-80 0,80 150,56 150,-56" fill="#24427a" stroke="#24427a" stroke-width="14" stroke-linejoin="round"/>`;
+  g+=`<rect x="-34" y="-11" width="38" height="22" fill="${skin}"/><circle cx="-60" cy="0" r="30" fill="${skin}"/>`;
+  g+=`<polyline points="0,80 42,142 14,196" fill="none" stroke="${skin}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="205" r="17" fill="#6b4a2a"/>`;
+  g+=`<line x1="0" y1="-80" x2="0" y2="-236" stroke="${skin}" stroke-width="20" stroke-linecap="round"/><ellipse cx="0" cy="-240" rx="14" ry="18" fill="#e8c9a5"/>`;
+  if(!lid){
+    g+=`<g opacity="0.5">${lidBar(26,12,4,0,-286,false).replace(/fill="#f0d9a0"/g,'fill="none"').replace(/stroke="#b88a28"/g,'stroke="#e0b040" stroke-dasharray="4 3"')}</g>`;
+    for(let i=3;i>=1;i--){ if(mp>0.02) g+=`<g transform="translate(0,${bY+i*18*mp})">${ball(20,phi-i*0.3,0.12)}</g>`; }
+  }
+  g+=`<g transform="translate(0,${bY}) scale(${bS})">${ball(20,phi,1)}</g>`;
+  g+=`<circle cx="0" cy="0" r="7" fill="#fff"/>`;
+  g+=arrow(-12,tip,6,'#e0b040',arOp);
+  const glow=lid&&t>0.28&&t<0.7;
+  g+=lid? lidBar(26,12,4,0,-286,glow) : lidBar(26,12,4,48,-286,false);
+  let s=`<svg viewBox="0 0 520 560" role="img" aria-label="上半身"><rect width="520" height="560" fill="#0f2244" rx="14"/>`+
+        `<g transform="translate(${CX},${CY}) rotate(${a})">${g}</g>`;
+  const pc=P(CX,CY,a,62,0);
+  s+=`<text x="${pc[0]}" y="${pc[1]}" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#fff" ${TXT}>体の中心</text>`;
+  if(t>0.8){
+    s+= lid
+      ? `<text x="260" y="535" text-anchor="middle" font-size="22" font-weight="700" fill="#ffe28a" opacity="${clamp((t-0.8)/0.1)}" ${TXT}>回転数↑　ホップ成分↑</text>`
+      : `<text x="260" y="535" text-anchor="middle" font-size="20" font-weight="700" fill="#ff6b5e" opacity="${clamp((t-0.8)/0.1)}" ${TXT}>ジャイロ角度↑　肘の負担↑</text>`;
+  }
+  s+=`<text x="20" y="34" font-size="15" fill="#a9bddd" font-family="Hiragino Sans,sans-serif">${FORMS[form].name}</text>`;
+  return s+`</svg>`;
+}
+
+// ---- 3D（上半身）----
+const RAD=Math.PI/180, SC=3.3;
+let view={yaw:-28,pitch:16};
+const rotZ=(p,th)=>{const c=Math.cos(th),s=Math.sin(th);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]];};
+const add3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+function viewT(p){
+  const cy=Math.cos(view.yaw*RAD),sy=Math.sin(view.yaw*RAD);
+  const x=p[0]*cy+p[2]*sy, z=-p[0]*sy+p[2]*cy, y=p[1];
+  const cp=Math.cos(view.pitch*RAD),sp=Math.sin(view.pitch*RAD);
+  return [x, y*cp+z*sp, -y*sp+z*cp];
+}
+function upperSVG(lid,f,t){
+  // x=投手の右（投球側）, y=上, z=捕手方向。右投げ。flex>0 = 左側屈（グラブ側へ倒す）
+  const th=f.flex*RAD, L=[0,12,0];
+  const W=p=>add3(rotZ(p,th),L);
+  const X0w=W([0,42,9]);
+  const base=viewT(X0w), ox=135-base[0]*SC, oy=385+base[1]*SC;
+  const P=w=>{const v=viewT(w);return {x:v[0]*SC+ox,y:-v[1]*SC+oy,z:v[2]};};
+  const ap=ease(clamp(t/0.3)), mp=ease(clamp((t-0.45)/0.45));
+  const phi=8*t+(lid?24*Math.max(0,t-0.3):0);
+  const gy=gyroAt(lid,t); const items=[], fx=n=>n.toFixed(1);
+  const line=(a,b,w,col,op,extra)=>items.push({z:(a.z+b.z)/2,s:`<line x1="${fx(a.x)}" y1="${fx(a.y)}" x2="${fx(b.x)}" y2="${fx(b.y)}" stroke="${col}" stroke-width="${fx(w*SC)}" stroke-linecap="round" opacity="${op}" ${extra||''}/>`});
+  const joint=(a,r,col)=>items.push({z:a.z,s:`<circle cx="${fx(a.x)}" cy="${fx(a.y)}" r="${fx(r*SC)}" fill="${col}"/><circle cx="${fx(a.x-r*SC*0.3)}" cy="${fx(a.y-r*SC*0.3)}" r="${fx(r*SC*0.45)}" fill="#fff" opacity="0.18"/>`});
+  const zc=P(W([0,22,0])).z;
+  const ring=(yl,rx,rz,col,wd,map)=>{
+    const n=40,pts=[];
+    for(let i=0;i<=n;i++){const ph=i/n*2*Math.PI;pts.push(P(map([rx*Math.cos(ph),yl,rz*Math.sin(ph)])));}
+    for(let i=0;i<n;i++){const a=pts[i],b=pts[i+1],z=(a.z+b.z)/2;
+      items.push({z,s:`<line x1="${fx(a.x)}" y1="${fx(a.y)}" x2="${fx(b.x)}" y2="${fx(b.y)}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" opacity="${clamp(0.8-(z-zc)/55,0.12,0.95).toFixed(2)}"/>`});}
+  };
+  // 骨盤・脚
+  ring(5,17,10,'#8aa6d8',2,p=>p); ring(-4,15,9,'#8aa6d8',1.6,p=>p);
+  [-1,1].forEach(sg=>{const h=P([sg*11,-4,0]); line(h,P([sg*12,-46,2]),7,'#24427a',1); joint(h,5,'#2f4f8a');});
+  // 背骨（骨盤〜胸郭）
+  line(P([0,-2,-6]),P(add3(L,[0,0,-6])),2.4,'#c7d6f2',0.9);
+  line(P(W([0,0,-6])),P(W([0,48,-6])),2.4,'#c7d6f2',0.9);
+  // 胸郭（肋骨のリング）
+  [6,10,14,18,22,26,30,34,38].forEach(yl=>{const s=Math.sqrt(1-Math.pow((yl-22)/20,2));ring(yl,17*s,11*s,'#9fc0f2',1.6,W);});
+  const X=P(X0w);
+  line(P(W([0,10,12])),X,1.4,'#eef2f9',0.9,'');
+  [-1,1].forEach(sg=>{line(P(W([sg*3,42,9])),P(W([sg*20,44,2])),2.4,'#d7e3fb',1,''); joint(P(W([sg*3,42,9])),2.3,'#ffe28a');});
+  // 肩・腕・頭
+  const SH=[P(W([-20,44,0])),P(W([20,44,0]))];
+  line(SH[0],SH[1],8,'#3a5a94',1); joint(SH[0],5,'#4a6aa6'); joint(SH[1],5,'#4a6aa6');
+  const el=P(W([48,44,0])),wr=P(W([74,44,0]));
+  line(SH[1],el,7,'#3a5a94',1); line(el,wr,6,'#3a5a94',1); joint(el,4.2,'#4a6aa6'); joint(wr,4.4,'#e8c9a5');
+  const ge=P(W([-28,28,16])),gl=P(W([-12,24,30]));
+  line(SH[0],ge,7,'#3a5a94',1); line(ge,gl,6,'#3a5a94',1); joint(ge,4.2,'#4a6aa6'); joint(gl,6,'#6b4a2a');
+  const N=add3(rotZ([0,0,0],0),W([0,48,0]));
+  const hc=add3(N,rotZ([0,18,2],th*0.5)), nose=add3(hc,[0,0,11]);
+  line(P(N),P(hc),5,'#3a5a94',1); joint(P(hc),11,'#4a6aa6'); joint(P(nose),2.2,'#e8c9a5');
+  // 目印の線（両肩ライン／鉛直）
+  items.push({z:-400,s:(()=>{const a=P(W([-45,44,0])),b=P(W([135,44,0]));return `<line x1="${fx(a.x)}" y1="${fx(a.y)}" x2="${fx(b.x)}" y2="${fx(b.y)}" stroke="#8fa3c4" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.7"/>`;})()});
+  items.push({z:-400,s:(()=>{const a=P(L),b=P(add3(L,[0,70,0]));return `<line x1="${fx(a.x)}" y1="${fx(a.y)}" x2="${fx(b.x)}" y2="${fx(b.y)}" stroke="#8fa3c4" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.55"/>`;})()});
+  // ボール
+  const ang=(()=>{const v=viewT(rotZ([1,0,0],th));return Math.atan2(v[0],v[1])*180/Math.PI;})();
+  const ballAt=(mpv,op)=>{
+    let w,s;
+    if(lid){w=add3(W([88,44,0]),[0,0,55*mpv]);s=1-0.4*mpv;} else {w=W([88+75*mpv,44,0]);s=1;}
+    const p=P(w);
+    return {z:p.z+6,s:`<g transform="translate(${fx(p.x)},${fx(p.y)}) rotate(${ang.toFixed(1)}) scale(${s.toFixed(3)})">${ball(6*SC,phi,op,gy)}</g>`};
+  };
+  if(!lid) for(let i=3;i>=1;i--){const m=mp-i*0.07; if(m>0.02) items.push(ballAt(m,0.14));}
+  items.push(ballAt(mp,1));
+  // 手の甲＋二本指（蓋）／棒
+  const glow=lid&&t>0.28&&t<0.7, beta=lid?0:35*RAD;
+  if(fstyle==='hand'){
+    const cg=Math.cos(gy), sg=Math.sin(gy);
+    const hp=(x,y,z)=>{const dy0=y-44, dy=dy0*cg-z*sg, dz=dy0*sg+z*cg, dx=x-74;
+      return P(W([74+dx*Math.cos(beta)-dy*Math.sin(beta),44+dx*Math.sin(beta)+dy*Math.cos(beta),dz]));};
+    const q=[hp(74,38,-3),hp(74,50,-3),hp(86,54,-3),hp(86,34,-3)];
+    items.push({z:q[0].z-4,s:`<polygon points="${q.map(p=>fx(p.x)+','+fx(p.y)).join(' ')}" fill="#e8c9a5" stroke="${glow?'#ffe28a':'#b88a28'}" stroke-width="1.8" stroke-linejoin="round"/>`});
+    [3,-3].forEach(dy=>{const a=hp(86,44+dy,-2),b=hp(100,44+dy,-2); line(a,b,4.6,glow?'#ffe28a':'#b88a28',1,''); line(a,b,3.1,'#e8c9a5',1,'');});
+    // 薬指・小指（折りたたみ）：アップと同じ側（抜ける方向に向かって右＝時計回り側）
+    [[84,-9,3.4],[80,-13.5,3.0]].forEach(([x,dy,r])=>{const pt=hp(x,44+dy,-2); items.push({z:pt.z-3,s:`<circle cx="${fx(pt.x)}" cy="${fx(pt.y)}" r="${fx(r*SC)}" fill="#e8c9a5" stroke="${glow?'#ffe28a':'#b88a28'}" stroke-width="1.6"/>`});});
+    if(!lid){[3,-3].forEach(dy=>{line(P(W([86,44+dy,-2])),P(W([100,44+dy,-2])),4.6,'#e0b040',0.45,'stroke-dasharray="5 5"');});}
+  } else {
+    const sh=lid?0:22;
+    const seg=(y0,y1,w,col,extra)=>line(P(W([98,44+sh+y0,0])),P(W([98,44+sh+y1,0])),w,col,1,extra||'');
+    if(!lid){[[2,13],[-2,-13]].forEach(([a,b])=>line(P(W([98,44+a,0])),P(W([98,44+b,0])),3.6,'#e0b040',0.5,'stroke-dasharray="5 5"'));}
+    [[2,13],[-2,-13]].forEach(([a,b])=>{seg(a,b,4.8,glow?'#ffe28a':'#b88a28'); seg(a,b,3.2,'#f0d9a0');});
+  }
+  let body=items.sort((a,b)=>b.z-a.z).map(i=>i.s).join('');
+  // 矢印（体の中心＝みぞおち → 蓋）
+  const tgt=P(W(lid?(fstyle==='hand'?[98,44,-1]:[95.5,44,0]):[150,44,0]));
+  const tip={x:X.x+(tgt.x-X.x)*ap,y:X.y+(tgt.y-X.y)*ap};
+  const arOp=lid&&t>0.5?Math.max(0.35,1-(t-0.5)*2):1;
+  const dx=tip.x-X.x,dy=tip.y-X.y,len=Math.hypot(dx,dy);
+  if(len>6){const ux=dx/len,uy=dy/len,hl=16,bx=tip.x-ux*hl,by=tip.y-uy*hl;
+    body+=`<g opacity="${arOp}"><line x1="${fx(X.x)}" y1="${fx(X.y)}" x2="${fx(bx)}" y2="${fx(by)}" stroke="#e0b040" stroke-width="6" stroke-linecap="round"/>`+
+          `<polygon points="${fx(bx-uy*9)},${fx(by+ux*9)} ${fx(bx+uy*9)},${fx(by-ux*9)} ${fx(tip.x)},${fx(tip.y)}" fill="#e0b040"/></g>`;}
+  body+=`<circle cx="${fx(X.x)}" cy="${fx(X.y)}" r="7" fill="#fff" stroke="#e0b040" stroke-width="3"/>`;
+  let s=`<svg viewBox="0 0 520 560" role="img" aria-label="上半身（3D）"><rect width="520" height="560" fill="#0f2244" rx="14"/>${body}`;
+  s+=`<text x="${fx(X.x+16)}" y="${fx(X.y+24)}" text-anchor="start" font-size="14" fill="#fff" ${TXT}>体の中心（胸鎖関節）</text>`+
+     `<text x="${fx(X.x+16)}" y="${fx(X.y+40)}" text-anchor="start" font-size="12" fill="#a9bddd" ${TXT}>（きょうさ関節）</text>`;
+  const pe=P([0,-4,0]);
+  s+=`<text x="${fx(pe.x)}" y="${fx(pe.y+42)}" text-anchor="middle" font-size="12" fill="#8fa3c4" ${TXT}>骨盤</text>`;
+  if(t>0.8){
+    s+= lid
+      ? `<text x="260" y="535" text-anchor="middle" font-size="22" font-weight="700" fill="#ffe28a" opacity="${clamp((t-0.8)/0.1)}" ${TXT}>回転数↑　ホップ成分↑</text>`
+      : `<text x="260" y="535" text-anchor="middle" font-size="20" font-weight="700" fill="#ff6b5e" opacity="${clamp((t-0.8)/0.1)}" ${TXT}>ジャイロ角度↑　肘の負担↑</text>`;
+  }
+  const fl=f.flex>0?`左側屈 ${f.flex}°`:f.flex<0?`右側屈 ${-f.flex}°`:'側屈なし';
+  s+=`<text x="20" y="30" font-size="15" fill="#a9bddd" font-family="Hiragino Sans,sans-serif">${f.name}（右投げ）　${fl}${gy>0.01?'　ジャイロ角度 '+Math.round(gy/RAD)+'°':''}</text>`;
+  return s+`</svg>`;
+}
+
+// ---- 画面の組み立て ----
+let scenes=[];
+function build(){
+  const stage=document.getElementById('stage'); stage.innerHTML=''; scenes=[];
+  const list = mode==='both'?[false,true]:[mode==='lid'];
+  list.forEach(lid=>{
+    const d=document.createElement('div'); d.className='scene '+(lid?'':'nolidscene');
+    d.innerHTML=`<h2 class="${lid?'lid':'nolid'}">${lid?'蓋あり：抜ける方向に二本指で蓋をする':'蓋なし：抜ける方向に蓋がない'}</h2>
+      <div class="row"><div class="pn"><p class="cap">上半身（3D。ドラッグで回せます）</p><div class="u"></div></div>
+      <div class="pn"><p class="cap">手元のアップ（ボールと二本指）</p><div class="h"></div></div></div>
+      <ol class="st">${(lid?LIDTXT:NOLIDTXT).map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join('')}</ol>`;
+    stage.appendChild(d);
+    scenes.push({lid,u:d.querySelector('.u'),h:d.querySelector('.h'),li:[...d.querySelectorAll('li')]});
+  });
+}
+function draw(t){
+  const f=FORMS[form];
+  scenes.forEach(sc=>{
+    sc.u.innerHTML=upperSVG(sc.lid,f,t);
+    sc.h.innerHTML=handSVG(sc.lid,f,t);
+    sc.li.forEach((li,i)=>li.classList.toggle('on',t>=ST[i]));
+  });
+  document.getElementById('seek').value=Math.round(t*1000);
+}
+function tick(now){
+  const dt=now-last; last=now;
+  if(playing){ acc=(acc+dt)%(T+HOLD); }
+  draw(Math.min(acc/T,1));
+  requestAnimationFrame(tick);
+}
+function buttons(id,items,get,set){
+  const el=document.getElementById(id); el.innerHTML='';
+  items.forEach(([k,label])=>{
+    const b=document.createElement('button'); b.textContent=label;
+    b.className=get()===k?'on':''; b.onclick=()=>{set(k);buttons(id,items,get,set);};
+    el.appendChild(b);
+  });
+}
+const flexEl=document.getElementById('flex');
+function syncFlex(){flexEl.value=FORMS[form].flex;document.getElementById('flexV').textContent=FORMS[form].flex+'°';}
+flexEl.oninput=e=>{FORMS[form].flex=+e.target.value;syncFlex();};
+buttons('formBtns',Object.entries(FORMS).map(([k,v])=>[k,`${v.name} ${clock(v)}`]),()=>form,k=>{form=k;acc=0;syncFlex();});
+syncFlex();
+buttons('styleBtns',[['hand','手の甲あり'],['bar','棒（前の版）']],()=>fstyle,k=>{fstyle=k;});
+document.getElementById('gyr').oninput=e=>{GY=+e.target.value;document.getElementById('gyV').textContent=GY+'°';};
+buttons('viewBtns',[['a','斜め後ろ'],['b','真後ろ'],['c','横から'],['d','上から']],()=>'',k=>{
+  view=({a:{yaw:-28,pitch:16},b:{yaw:0,pitch:0},c:{yaw:90,pitch:0},d:{yaw:0,pitch:80}})[k];});
+{const st=document.getElementById('stage');let drag=null;
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('.u')){drag={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId);}});
+ st.addEventListener('pointermove',e=>{if(!drag)return;view.yaw+=(e.clientX-drag.x)*0.5;view.pitch=clamp(view.pitch+(e.clientY-drag.y)*0.4,-85,85);drag={x:e.clientX,y:e.clientY};});
+ st.addEventListener('pointerup',()=>{drag=null;});}
+buttons('modeBtns',[['both','比較（蓋なし／蓋あり）'],['lid','蓋あり'],['nolid','蓋なし']],()=>mode,k=>{mode=k;build();});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'一時停止':'再生';};
+function stop(){playing=false;playBtn.textContent='再生';}
+document.getElementById('seek').oninput=e=>{stop();acc=e.target.value/1000*T;};
+document.getElementById('next').onclick=()=>{stop();const t=Math.min(acc/T,1);const n=ST.find(x=>x>t+0.005);acc=(n===undefined?0:n+0.001)*T;};
+document.getElementById('prev').onclick=()=>{stop();const t=Math.min(acc/T,1);const p=[...ST].reverse().find(x=>x<t-0.005);acc=(p===undefined?ST[3]:p+0.001)*T;};
+build(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
