@@ -311,7 +311,7 @@ if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quo
       &lt;button data-go=&quot;0.30&quot;&gt;① 軸足&lt;/button&gt;&lt;button data-go=&quot;0.50&quot;&gt;② 着地&lt;/button&gt;&lt;button data-go=&quot;0.66&quot;&gt;③ しなり&lt;/button&gt;&lt;button data-go=&quot;0.80&quot;&gt;④ リリース&lt;/button&gt;
     &lt;/div&gt;
     &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;位置&lt;/span&gt;&lt;input id=&quot;scrub&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;表示&lt;/span&gt;&lt;button id=&quot;tgArrow&quot; class=&quot;on&quot;&gt;力の矢印&lt;/button&gt;&lt;button id=&quot;tgPath&quot; class=&quot;on&quot;&gt;ボールの通り道&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;表示&lt;/span&gt;&lt;button id=&quot;tgArrow&quot; class=&quot;on&quot;&gt;力の矢印&lt;/button&gt;&lt;button id=&quot;tgPath&quot; class=&quot;on&quot;&gt;ボールの通り道&lt;/button&gt;&lt;button id=&quot;tgCross&quot; class=&quot;on&quot;&gt;エネルギーの向き&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;scene&quot;&gt;
@@ -330,6 +330,7 @@ if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quo
       &lt;g id=&quot;fig&quot;&gt;&lt;/g&gt;
       &lt;g id=&quot;energy&quot;&gt;&lt;/g&gt;
       &lt;g id=&quot;arrows&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;cross&quot;&gt;&lt;/g&gt;
       &lt;text id=&quot;phase&quot; x=&quot;165&quot; y=&quot;90&quot; font-size=&quot;20&quot; font-weight=&quot;700&quot; fill=&quot;var(--gold)&quot;&gt;&lt;/text&gt;
     &lt;/svg&gt;
   &lt;/div&gt;
@@ -352,10 +353,10 @@ const K={
  pv:[[300,302],[360,320],[410,350],[450,361],[472,366],[490,376]],
  fk:[[346,292],[422,346],[470,388],[495,402],[505,408],[510,412]],
  ff:[[334,360],[470,420],[520,457],[520,457],[520,457],[520,457]],
- ch:[[292,200],[336,224],[396,256],[468,266],[520,288],[555,328]],
- hd:[[287,164],[327,189],[391,221],[482,232],[542,259],[582,308]],
- re:[[322,262],[312,282],[350,278],[462,254],[566,280],[562,376]],
- rh:[[340,262],[286,322],[318,238],[430,220],[612,268],[532,418]],
+ ch:[[292,200],[336,224],[396,256],[468,266],[520,282],[555,328]],
+ hd:[[287,164],[327,189],[391,221],[482,232],[540,250],[582,308]],
+ re:[[322,262],[312,282],[350,278],[462,254],[566,258],[562,376]],
+ rh:[[340,262],[286,322],[318,238],[430,220],[614,246],[532,418]],
  ge:[[350,282],[386,216],[450,256],[505,286],[500,318],[522,348]],
  gh:[[342,260],[422,214],[482,266],[490,308],[480,318],[496,338]],
 };
@@ -373,7 +374,7 @@ const S=(tag,a)=&gt;{const e=document.createElementNS(&quot;http://www.w3.org/20
 const seg=(a,b,w,c,op=1)=&gt;S(&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,&quot;stroke-width&quot;:w,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;stroke-opacity&quot;:op});
 const fade=(t,a,b,f=0.04)=&gt;Math.max(0,Math.min(1,(t-a)/f,(b-t)/f));
 
-let showArrow=true,showPath=true;
+let showArrow=true,showPath=true,showCross=true;
 function draw(t){
   const P={};for(const j in K)P[j]=pos(j,t);
   // ボールを持つ手：グラブから出るまではグラブと一緒
@@ -428,6 +429,33 @@ function draw(t){
     if(s&gt;0&amp;&amp;s&lt;1){const q=at(s);eg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:9-k*0.7,fill:&quot;var(--gold)&quot;,&quot;fill-opacity&quot;:0.95-k*0.1,filter:&quot;url(#glow)&quot;}));}
   }
 
+  // 傾斜版：最後の矢印は、ぶつかった点から4へ。傾斜と股関節の屈曲で少し下向きになる。
+  // 2→4の矢印と、踏み込み足から斜め後ろへの矢印。ぶつかった点から2→4の矢印が大きくなる
+  const cg=document.getElementById(&quot;cross&quot;);cg.innerHTML=&quot;&quot;;
+  const oc=fade(t,0.44,2,0.06);
+  if(showCross&amp;&amp;oc&gt;0){
+    const A=pos(&quot;rh&quot;,0.30),C3=pos(&quot;rh&quot;,0.66),B=pos(&quot;rh&quot;,0.80),F=[520,457];   // 2・3・4・踏み込み足（着地位置）
+    const dx=-0.45,dy=-1;                                   // 斜め後ろ（上・二塁側）
+    const ax=C3[0]-A[0],ay=C3[1]-A[1];                      // 2から出る矢印は2→3の向き
+    const u=((F[0]-A[0])*dy-(F[1]-A[1])*dx)/(ax*dy-ay*dx);
+    const X=[A[0]+ax*u,A[1]+ay*u];
+    const g=S(&quot;g&quot;,{opacity:oc});
+    // 踏み込み足 → ぶつかる点
+    g.append(S(&quot;line&quot;,{x1:F[0],y1:F[1]-6,x2:X[0]-dx*10/Math.hypot(dx,dy),y2:X[1]-dy*10/Math.hypot(dx,dy),stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;marker-end&quot;:&quot;url(#ahR)&quot;}));
+    // 2 → ぶつかる点（ここで止まる）
+    const la=Math.hypot(ax,ay);
+    g.append(S(&quot;line&quot;,{x1:A[0],y1:A[1],x2:X[0]-ax/la*10,y2:X[1]-ay/la*10,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:5,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;marker-end&quot;:&quot;url(#ahG)&quot;}));
+    // ぶつかる点 → 4（向きを4へ変え、だんだん太く、大きな矢じり）
+    const bx=B[0]-X[0],by=B[1]-X[1];
+    const L=Math.hypot(bx,by),ux=bx/L,uy=by/L,nx=-uy,ny=ux;
+    const H=[B[0]-ux*16,B[1]-uy*16];          // 矢じりの付け根（4の手前）
+    const w0=3,w1=11,hw=24;
+    const pts=[[X[0]+nx*w0,X[1]+ny*w0],[H[0]+nx*w1,H[1]+ny*w1],[H[0]+nx*hw,H[1]+ny*hw],[B[0]+ux*22,B[1]+uy*22],[H[0]-nx*hw,H[1]-ny*hw],[H[0]-nx*w1,H[1]-ny*w1],[X[0]-nx*w0,X[1]-ny*w0]];
+    g.append(S(&quot;polygon&quot;,{points:pts.map(q=&gt;q.join(&quot;,&quot;)).join(&quot; &quot;),fill:&quot;var(--gold)&quot;,&quot;fill-opacity&quot;:.9}));
+    g.append(S(&quot;circle&quot;,{cx:X[0],cy:X[1],r:7,fill:&quot;var(--panel)&quot;,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:3}));
+    cg.append(g);
+  }
+
   // 場面の表示
   const st=t&lt;0.42?0:t&lt;0.58?1:t&lt;0.73?2:3;
   document.getElementById(&quot;phase&quot;).textContent=[&quot;① 軸足&quot;,&quot;② 着地&quot;,&quot;③ しなり&quot;,&quot;④ リリース&quot;][st];
@@ -455,7 +483,7 @@ document.querySelectorAll(&quot;[data-sp]&quot;).forEach(b=&gt;b.onclick=()=&gt;
 document.querySelectorAll(&quot;[data-go]&quot;).forEach(b=&gt;b.onclick=()=&gt;{t=+b.dataset.go;hold=0;setPlay(false);});
 scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
 const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
-tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
+tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgCross&quot;,v=&gt;showCross=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
 &lt;/script&gt;
 &lt;script&gt;(function(){var w=document.querySelector(&quot;.wrap&quot;);var last=0;
 function rs(){var h=Math.ceil(w.getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({grf:&quot;slope&quot;,h:h},&quot;*&quot;);}}
