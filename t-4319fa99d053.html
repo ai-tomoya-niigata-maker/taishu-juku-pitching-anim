@@ -256,8 +256,9 @@ scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
 const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
 tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgCross&quot;,v=&gt;showCross=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
 &lt;/script&gt;
-&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;flat&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
-addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;script&gt;(function(){var w=document.querySelector(&quot;.wrap&quot;);var last=0;
+function rs(){var h=Math.ceil(w.getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({grf:&quot;flat&quot;,h:h},&quot;*&quot;);}}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></section><section id="slope" class="part"><div class="ph"><span class="tag">傾斜版</span><span class="lead">マウンドでは、ベース方向の力を傾斜と指の蓋が生みます。エネルギーは下から上のままです。</span></div><iframe data-grf="slope" title="傾斜版" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ja&quot;&gt;
@@ -455,8 +456,9 @@ scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
 const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
 tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
 &lt;/script&gt;
-&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;slope&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
-addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;script&gt;(function(){var w=document.querySelector(&quot;.wrap&quot;);var last=0;
+function rs(){var h=Math.ceil(w.getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({grf:&quot;slope&quot;,h:h},&quot;*&quot;);}}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></section><section id="ng" class="part ng"><div class="ph"><span class="tag">NG版</span><span class="lead">着地で下方向へエネルギーを生むと、流れから外れ、腕が頑張り、怪我につながります。</span></div><iframe data-grf="ng" title="NG版" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ja&quot;&gt;
@@ -674,8 +676,9 @@ scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
 const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
 tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgCross&quot;,v=&gt;showCross=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
 &lt;/script&gt;
-&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;ng&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
-addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;script&gt;(function(){var w=document.querySelector(&quot;.wrap&quot;);var last=0;
+function rs(){var h=Math.ceil(w.getBoundingClientRect().height);if(h!==last){last=h;parent.postMessage({grf:&quot;ng&quot;,h:h},&quot;*&quot;);}}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe></section>
 <footer>体修塾BCA</footer>
