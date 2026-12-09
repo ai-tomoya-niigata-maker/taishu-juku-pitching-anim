@@ -18,7 +18,8 @@
   nav a{color:var(--text);text-decoration:none;border:1px solid #2b4a7c;border-radius:8px;padding:5px 14px;font-size:13px}
   nav a:hover{background:#1d3d74}
   nav a.ng{border-color:var(--red);color:var(--red)}
-  .part{max-width:1032px;margin:0 auto;padding:22px 0 8px;scroll-margin-top:52px}
+  .part{max-width:1032px;margin:0 auto;padding:14px 0 0;scroll-margin-top:52px}
+  .part + .part{border-top:2px solid #1d3560;margin-top:10px}
   .ph{padding:0 16px 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .tag{background:var(--gold);color:#1a1405;font-weight:800;padding:2px 12px;border-radius:4px;font-size:15px}
   .ng .tag{background:var(--red);color:#fff}
@@ -68,7 +69,7 @@
   body.still .scene{border:none;border-radius:0;padding:0}
   @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
 &lt;/style&gt;
-&lt;/head&gt;
+&lt;style&gt;.wrap{padding-top:4px!important;padding-bottom:4px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   &lt;h1&gt;地面反力を、上半身のエネルギーへ&lt;span style=&quot;font-size:15px;color:var(--mute);font-weight:400&quot;&gt;　平地版&lt;/span&gt;&lt;/h1&gt;
@@ -295,7 +296,7 @@ if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quo
   body.still .scene{border:none;border-radius:0;padding:0}
   @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
 &lt;/style&gt;
-&lt;/head&gt;
+&lt;style&gt;.wrap{padding-top:4px!important;padding-bottom:4px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   &lt;h1&gt;地面反力を、上半身のエネルギーへ&lt;span style=&quot;font-size:15px;color:var(--mute);font-weight:400&quot;&gt;　傾斜版&lt;/span&gt;&lt;/h1&gt;
@@ -495,7 +496,7 @@ if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quo
   body.still .scene{border:none;border-radius:0;padding:0}
   @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
 &lt;/style&gt;
-&lt;/head&gt;
+&lt;style&gt;.wrap{padding-top:4px!important;padding-bottom:4px!important}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
   &lt;h1&gt;&lt;span style=&quot;color:var(--red)&quot;&gt;NG&lt;/span&gt;　踏み込み足の着地で、下方向へエネルギーを生む&lt;/h1&gt;
@@ -684,7 +685,7 @@ if(window.ResizeObserver)new ResizeObserver(rs).observe(w);addEventListener(&quo
 <footer>体修塾BCA</footer>
 <script>
 addEventListener("message",e=>{const d=e.data;if(!d||!d.grf)return;
-  const f=document.querySelector('iframe[data-grf="'+d.grf+'"]');if(f)f.style.height=(d.h+4)+"px";});
+  const f=document.querySelector('iframe[data-grf="'+d.grf+'"]');if(f)f.style.height=d.h+"px";});
 </script>
 </body>
 </html>
