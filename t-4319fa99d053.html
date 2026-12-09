@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地面反力を、上半身のエネルギーへ（動く図）</title>
+<style>
+  :root{--navy:#0a1830;--gold:#e0b040;--red:#ff6b5e;--text:#eef2f9;--mute:#8fa3c4;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--navy);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.6}
+  header{max-width:1032px;margin:0 auto;padding:24px 16px 6px}
+  h1{font-size:24px;margin:0 0 6px;color:var(--gold)}
+  header p{margin:0 0 12px;color:var(--mute);font-size:13px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(10,24,48,.94);border-bottom:1px solid #1d3560}
+  nav .in{max-width:1032px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{color:var(--text);text-decoration:none;border:1px solid #2b4a7c;border-radius:8px;padding:5px 14px;font-size:13px}
+  nav a:hover{background:#1d3d74}
+  nav a.ng{border-color:var(--red);color:var(--red)}
+  .part{max-width:1032px;margin:0 auto;padding:22px 0 8px;scroll-margin-top:52px}
+  .ph{padding:0 16px 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .tag{background:var(--gold);color:#1a1405;font-weight:800;padding:2px 12px;border-radius:4px;font-size:15px}
+  .ng .tag{background:var(--red);color:#fff}
+  .lead{font-size:14px}
+  iframe{display:block;width:100%;height:900px;border:0}
+  footer{text-align:center;color:var(--mute);font-size:12px;padding:20px 0 36px}
+</style>
+</head>
+<body>
+<header>
+  <h1>地面反力を、上半身のエネルギーへ</h1>
+  <p>平地版 → 傾斜版 → NG版の順に、スクロールして見比べてください。どの図も、一塁側から見た右投げの模式図です。</p>
+</header>
+<nav><div class="in"><a href="#flat">① 平地版</a><a href="#slope">② 傾斜版</a><a href="#ng" class="ng">③ NG版</a></div></nav>
+<section id="flat" class="part"><div class="ph"><span class="tag">平地版</span><span class="lead">平地であれば、基本的にエネルギーは上方向に向かいます。</span></div><iframe data-grf="flat" title="平地版" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow, noarchive&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;地面反力を上半身へ｜平地版（動く図）&lt;/title&gt;
+&lt;style&gt;
+  :root{--bg:#0a1830;--panel:#0c1d3a;--line:#1d3560;--gold:#e0b040;--red:#ff6b5e;--sky:#6fc3ff;--text:#eef2f9;--mute:#8fa3c4;--body:#eef2f9;--ground:#3a5583;}
+  body.light{--bg:#ffffff;--panel:#ffffff;--line:#d9dee6;--gold:#c99a1e;--red:#d9463b;--sky:#2f7fc4;--text:#13233f;--mute:#5d6b82;--body:#13233f;--ground:#9aa6b8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Yu Gothic&quot;,sans-serif;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px;color:var(--gold)}
+  .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+  .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grp .lb{font-size:12px;color:var(--mute);margin-right:2px}
+  button{background:#16305c;color:var(--text);border:1px solid #2b4a7c;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#1d3d74}
+  button.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+  input[type=range]{width:260px;accent-color:var(--gold)}
+  .scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+  svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;opacity:.45;transition:opacity .2s}
+  .step.on{opacity:1;border-color:var(--gold)}
+  .step b{color:var(--gold);display:block;font-size:14px}
+  .note{color:var(--mute);font-size:12px;margin-top:14px}
+  /* 静止コマ（教科書用） */
+  body.still .wrap{padding:0;max-width:none}
+  body.still h1,body.still .sub,body.still .ctrl,body.still .steps,body.still .note{display:none}
+  body.still .scene{border:none;border-radius:0;padding:0}
+  @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;地面反力を、上半身のエネルギーへ&lt;span style=&quot;font-size:15px;color:var(--mute);font-weight:400&quot;&gt;　平地版&lt;/span&gt;&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;一塁側から見た図（右投げ）。軸足 → 踏み込み足 → 上半身のしなり → リリースの順に、エネルギーの受け渡しを示します。&lt;b&gt;平地であれば、基本的にエネルギーは上方向に向かいます。&lt;/b&gt;この版は、踏み込み足が着いたあと&lt;b&gt;股関節を屈曲させず&lt;/b&gt;、伸ばした脚の上に骨盤を乗せる形です。動きは模式図で、角度や位置は基準値ではありません。&lt;/p&gt;
+
+  &lt;div class=&quot;ctrl&quot;&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;button id=&quot;play&quot; class=&quot;on&quot;&gt;一時停止&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;速さ&lt;/span&gt;
+      &lt;button data-sp=&quot;0.25&quot;&gt;0.25倍&lt;/button&gt;&lt;button data-sp=&quot;0.5&quot; class=&quot;on&quot;&gt;0.5倍&lt;/button&gt;&lt;button data-sp=&quot;1&quot;&gt;1倍&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;場面&lt;/span&gt;
+      &lt;button data-go=&quot;0.30&quot;&gt;① 軸足&lt;/button&gt;&lt;button data-go=&quot;0.50&quot;&gt;② 着地&lt;/button&gt;&lt;button data-go=&quot;0.66&quot;&gt;③ しなり&lt;/button&gt;&lt;button data-go=&quot;0.80&quot;&gt;④ リリース&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;位置&lt;/span&gt;&lt;input id=&quot;scrub&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;表示&lt;/span&gt;&lt;button id=&quot;tgArrow&quot; class=&quot;on&quot;&gt;力の矢印&lt;/button&gt;&lt;button id=&quot;tgPath&quot; class=&quot;on&quot;&gt;ボールの通り道&lt;/button&gt;&lt;button id=&quot;tgCross&quot; class=&quot;on&quot;&gt;エネルギーの向き&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;scene&quot;&gt;
+    &lt;svg id=&quot;svg&quot; viewBox=&quot;150 60 640 430&quot; aria-label=&quot;地面反力と上半身の動く図&quot;&gt;
+      &lt;defs&gt;
+        &lt;filter id=&quot;glow&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3&quot; result=&quot;b&quot;/&gt;&lt;feMerge&gt;&lt;feMergeNode in=&quot;b&quot;/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;
+        &lt;marker id=&quot;ahR&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--red)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahS&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--sky)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahG&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--gold)&quot;/&gt;&lt;/marker&gt;
+      &lt;/defs&gt;
+      &lt;line x1=&quot;150&quot; y1=&quot;440&quot; x2=&quot;790&quot; y2=&quot;440&quot; stroke=&quot;var(--ground)&quot; stroke-width=&quot;3&quot;/&gt;
+      &lt;text x=&quot;770&quot; y=&quot;465&quot; text-anchor=&quot;end&quot; font-size=&quot;13&quot; fill=&quot;var(--mute)&quot;&gt;捕手方向 →&lt;/text&gt;
+      &lt;g id=&quot;path&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;fig&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;energy&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;arrows&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;cross&quot;&gt;&lt;/g&gt;
+      &lt;text id=&quot;phase&quot; x=&quot;165&quot; y=&quot;90&quot; font-size=&quot;20&quot; font-weight=&quot;700&quot; fill=&quot;var(--gold)&quot;&gt;&lt;/text&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;steps&quot;&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;0&quot;&gt;&lt;b&gt;① 軸足&lt;/b&gt;軸足の反力を、斜め上（捕手方向）へ向けて出力します。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;1&quot;&gt;&lt;b&gt;② 着地&lt;/b&gt;踏み込み足を、真上から地面に圧をかけるように着きます。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;2&quot;&gt;&lt;b&gt;③ しなり&lt;/b&gt;踏み込み足の股関節を曲げず、伸ばした脚で反力を受け止めます。反力が下から上へ伝わり、上半身がしなります。ボールは2→3を通ります。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;3&quot;&gt;&lt;b&gt;④ リリース&lt;/b&gt;下から上、内から外へ、エネルギーを使い切ってリリースします。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;数字1〜4は、投球の原則Bの「ボールが通る4つの点」（1 グラブ／2 ボトム／3 後頭部付近／4 リリース位置）。外旋（しなり）は入れにいくものではなく、反力を受け取った結果として起こります。この図は部分練習で形を確かめるためのもので、試合で動作を意識するためのものではありません。&lt;br&gt;体修塾BCA&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// ---- 関節の位置（キーフレーム） SVG座標・x＝捕手方向 ----
+const KT=[0,0.30,0.50,0.66,0.80,1.0];
+const K={
+ bf:[[300,440],[300,440],[312,440],[368,432],[418,402],[440,332]],
+ bk:[[312,372],[332,384],[352,398],[420,372],[452,352],[472,352]],
+ pv:[[300,302],[360,320],[410,334],[478,294],[500,292],[515,300]],
+ fk:[[346,292],[422,346],[470,372],[500,367],[510,366],[518,370]],
+ ff:[[334,360],[470,412],[520,440],[520,440],[520,440],[520,440]],
+ ch:[[292,200],[336,224],[396,240],[484,194],[516,186],[550,212]],
+ hd:[[287,164],[327,189],[391,205],[492,157],[534,154],[574,186]],
+ re:[[322,262],[312,282],[350,262],[472,184],[562,180],[562,262]],
+ rh:[[340,262],[286,322],[318,222],[442,150],[608,172],[536,302]],
+ ge:[[350,282],[386,216],[450,240],[522,214],[502,214],[526,236]],
+ gh:[[342,260],[422,214],[482,250],[506,240],[482,232],[506,252]],
+};
+// 4つの点（ボールの位置）
+const PT=[{t:0.06,n:1,lb:&quot;グラブ&quot;},{t:0.30,n:2,lb:&quot;ボトム&quot;},{t:0.66,n:3,lb:&quot;後頭部付近&quot;},{t:0.80,n:4,lb:&quot;リリース&quot;}];
+
+function cr(p0,p1,p2,p3,u){const u2=u*u,u3=u2*u;return 0.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);}
+function pos(j,t){
+  const A=K[j];let i=0;while(i&lt;KT.length-2&amp;&amp;t&gt;KT[i+1])i++;
+  const u=(t-KT[i])/(KT[i+1]-KT[i]);
+  const g=k=&gt;A[Math.max(0,Math.min(A.length-1,k))];
+  return [0,1].map(d=&gt;cr(g(i-1)[d],g(i)[d],g(i+1)[d],g(i+2)[d],u));
+}
+const S=(tag,a)=&gt;{const e=document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,tag);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const seg=(a,b,w,c,op=1)=&gt;S(&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,&quot;stroke-width&quot;:w,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;stroke-opacity&quot;:op});
+const fade=(t,a,b,f=0.04)=&gt;Math.max(0,Math.min(1,(t-a)/f,(b-t)/f));
+
+let showArrow=true,showPath=true,showCross=true;
+function draw(t){
+  const P={};for(const j in K)P[j]=pos(j,t);
+  // ボールを持つ手：グラブから出るまではグラブと一緒
+  const fig=document.getElementById(&quot;fig&quot;);fig.innerHTML=&quot;&quot;;
+  const bodyC=&quot;var(--body)&quot;;
+  // 奥側（グラブ腕）は薄く
+  fig.append(seg(P.ch,P.ge,9,bodyC,.35),seg(P.ge,P.gh,8,bodyC,.35));
+  fig.append(S(&quot;circle&quot;,{cx:P.gh[0],cy:P.gh[1],r:9,fill:&quot;var(--mute)&quot;,&quot;fill-opacity&quot;:.6}));
+  fig.append(seg(P.bf,P.bk,11,bodyC,.55),seg(P.bk,P.pv,12,bodyC,.55));       // 軸足（奥）
+  fig.append(seg(P.pv,P.ch,16,bodyC));                                         // 体幹
+  fig.append(seg(P.pv,P.fk,12,bodyC),seg(P.fk,P.ff,11,bodyC));                 // 踏み込み足
+  fig.append(seg(P.ff,[P.ff[0]+22,P.ff[1]],8,bodyC),seg(P.bf,[P.bf[0]+20,P.bf[1]],8,bodyC,.55));
+  fig.append(S(&quot;circle&quot;,{cx:P.hd[0],cy:P.hd[1],r:19,fill:&quot;none&quot;,stroke:bodyC,&quot;stroke-width&quot;:5}));
+  fig.append(S(&quot;circle&quot;,{cx:P.pv[0],cy:P.pv[1],r:8,fill:bodyC}));
+  fig.append(seg(P.ch,P.re,10,bodyC),seg(P.re,P.rh,9,bodyC));                  // 投球腕（手前）
+  fig.append(S(&quot;circle&quot;,{cx:P.rh[0],cy:P.rh[1],r:8,fill:&quot;#fff&quot;,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:2}));
+
+  // ボールの通り道と4つの点
+  const pg=document.getElementById(&quot;path&quot;);pg.innerHTML=&quot;&quot;;
+  if(showPath){
+    let d=&quot;&quot;;for(let s=0.06;s&lt;=0.80;s+=0.01){const q=pos(&quot;rh&quot;,s);d+=(d?&quot;L&quot;:&quot;M&quot;)+q[0].toFixed(1)+&quot;,&quot;+q[1].toFixed(1);}
+    pg.append(S(&quot;path&quot;,{d,fill:&quot;none&quot;,stroke:&quot;var(--mute)&quot;,&quot;stroke-width&quot;:2,&quot;stroke-dasharray&quot;:&quot;5 6&quot;,&quot;stroke-opacity&quot;:.7}));
+    for(const p of PT){const q=pos(&quot;rh&quot;,p.t);const on=Math.abs(t-p.t)&lt;0.04;
+      pg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:13,fill:on?&quot;var(--gold)&quot;:&quot;var(--panel)&quot;,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:2}));
+      const tx=S(&quot;text&quot;,{x:q[0],y:q[1]+5,&quot;text-anchor&quot;:&quot;middle&quot;,&quot;font-size&quot;:14,&quot;font-weight&quot;:700,fill:on?&quot;#1a1405&quot;:&quot;var(--gold)&quot;});tx.textContent=p.n;pg.append(tx);}
+  }
+
+  // 力の矢印
+  const ag=document.getElementById(&quot;arrows&quot;);ag.innerHTML=&quot;&quot;;
+  if(showArrow){
+    const lbl=(x,y,s,c,o,anc=&quot;start&quot;)=&gt;{const e=S(&quot;text&quot;,{x,y,&quot;font-size&quot;:15,&quot;font-weight&quot;:700,fill:c,&quot;fill-opacity&quot;:o,&quot;text-anchor&quot;:anc});e.textContent=s;return e;};
+    let o=fade(t,0.04,0.46,0.06);
+    if(o&gt;0){const b=P.bf;ag.append(S(&quot;line&quot;,{x1:b[0]-10,y1:b[1]-4,x2:b[0]+70,y2:b[1]-70,stroke:&quot;var(--sky)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahS)&quot;}));
+      ag.append(lbl(b[0]-120,b[1]-80,&quot;軸足の反力：斜め上へ&quot;,&quot;var(--sky)&quot;,o));}
+    o=fade(t,0.43,0.60,0.04);
+    if(o&gt;0){const f=P.ff;ag.append(S(&quot;line&quot;,{x1:f[0]+8,y1:f[1]-120,x2:f[0]+8,y2:f[1]-62,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahR)&quot;}));
+      ag.append(lbl(f[0]+24,f[1]-98,&quot;真上から地面に圧&quot;,&quot;var(--red)&quot;,o));}
+    o=fade(t,0.50,0.74,0.05);
+    if(o&gt;0){const f=P.ff;ag.append(S(&quot;line&quot;,{x1:f[0]+44,y1:f[1]+2,x2:f[0]+44,y2:f[1]-56,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahG)&quot;}));
+      ag.append(lbl(f[0]+56,f[1]-20,&quot;地面反力をもらう&quot;,&quot;var(--gold)&quot;,o));}
+    o=fade(t,0.56,0.92,0.05);
+    if(o&gt;0){const k=P.fk;ag.append(lbl(k[0]+26,k[1]+8,&quot;股関節を曲げない&quot;,&quot;var(--sky)&quot;,o));}
+    o=fade(t,0.60,0.86,0.05);
+    if(o&gt;0){ag.append(lbl(P.rh[0],P.rh[1]-30,&quot;下から上・内から外へ&quot;,&quot;var(--gold)&quot;,o,&quot;middle&quot;));}
+  }
+
+  // エネルギーの流れ：踏み込み足 → 膝 → 骨盤 → 胸 → 肘 → 手
+  const eg=document.getElementById(&quot;energy&quot;);eg.innerHTML=&quot;&quot;;
+  const chain=[P.ff,P.fk,P.pv,P.ch,P.re,P.rh];
+  const L=[0];for(let i=1;i&lt;chain.length;i++)L.push(L[i-1]+Math.hypot(chain[i][0]-chain[i-1][0],chain[i][1]-chain[i-1][1]));
+  const at=s=&gt;{const d=s*L[L.length-1];let i=1;while(i&lt;L.length-1&amp;&amp;L[i]&lt;d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1);return [chain[i-1][0]+(chain[i][0]-chain[i-1][0])*u,chain[i-1][1]+(chain[i][1]-chain[i-1][1])*u];};
+  for(let k=0;k&lt;7;k++){
+    const s=(t-0.50)/0.30-k*0.09;
+    if(s&gt;0&amp;&amp;s&lt;1){const q=at(s);eg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:9-k*0.7,fill:&quot;var(--gold)&quot;,&quot;fill-opacity&quot;:0.95-k*0.1,filter:&quot;url(#glow)&quot;}));}
+  }
+
+  // 2→4の矢印と、踏み込み足から斜め後ろへの矢印。ぶつかった点から2→4の矢印が大きくなる
+  const cg=document.getElementById(&quot;cross&quot;);cg.innerHTML=&quot;&quot;;
+  const oc=fade(t,0.44,2,0.06);
+  if(showCross&amp;&amp;oc&gt;0){
+    const A=pos(&quot;rh&quot;,0.30),C3=pos(&quot;rh&quot;,0.66),B=pos(&quot;rh&quot;,0.80),F=[520,440];   // 2・3・4・踏み込み足（着地位置）
+    const dx=-0.45,dy=-1;                                   // 斜め後ろ（上・二塁側）
+    const ax=C3[0]-A[0],ay=C3[1]-A[1];                      // 2から出る矢印は2→3の向き
+    const u=((F[0]-A[0])*dy-(F[1]-A[1])*dx)/(ax*dy-ay*dx);
+    const X=[A[0]+ax*u,A[1]+ay*u];
+    const g=S(&quot;g&quot;,{opacity:oc});
+    // 踏み込み足 → ぶつかる点
+    g.append(S(&quot;line&quot;,{x1:F[0],y1:F[1]-6,x2:X[0]-dx*10/Math.hypot(dx,dy),y2:X[1]-dy*10/Math.hypot(dx,dy),stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;marker-end&quot;:&quot;url(#ahR)&quot;}));
+    // 2 → ぶつかる点（ここで止まる）
+    const la=Math.hypot(ax,ay);
+    g.append(S(&quot;line&quot;,{x1:A[0],y1:A[1],x2:X[0]-ax/la*10,y2:X[1]-ay/la*10,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:5,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;marker-end&quot;:&quot;url(#ahG)&quot;}));
+    // ぶつかる点 → 4（向きを4へ変え、だんだん太く、大きな矢じり）
+    const bx=B[0]-X[0],by=B[1]-X[1];
+    const L=Math.hypot(bx,by),ux=bx/L,uy=by/L,nx=-uy,ny=ux;
+    const H=[B[0]-ux*16,B[1]-uy*16];          // 矢じりの付け根（4の手前）
+    const w0=3,w1=11,hw=24;
+    const pts=[[X[0]+nx*w0,X[1]+ny*w0],[H[0]+nx*w1,H[1]+ny*w1],[H[0]+nx*hw,H[1]+ny*hw],[B[0]+ux*22,B[1]+uy*22],[H[0]-nx*hw,H[1]-ny*hw],[H[0]-nx*w1,H[1]-ny*w1],[X[0]-nx*w0,X[1]-ny*w0]];
+    g.append(S(&quot;polygon&quot;,{points:pts.map(q=&gt;q.join(&quot;,&quot;)).join(&quot; &quot;),fill:&quot;var(--gold)&quot;,&quot;fill-opacity&quot;:.9}));
+    g.append(S(&quot;circle&quot;,{cx:X[0],cy:X[1],r:7,fill:&quot;var(--panel)&quot;,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:3}));
+    cg.append(g);
+  }
+
+  // 場面の表示
+  const st=t&lt;0.42?0:t&lt;0.58?1:t&lt;0.73?2:3;
+  document.getElementById(&quot;phase&quot;).textContent=[&quot;① 軸足&quot;,&quot;② 着地&quot;,&quot;③ しなり&quot;,&quot;④ リリース&quot;][st];
+  document.querySelectorAll(&quot;.step&quot;).forEach(e=&gt;e.classList.toggle(&quot;on&quot;,+e.dataset.s===st));
+}
+
+// ---- 再生 ----
+const q=new URLSearchParams(location.search);
+if(q.has(&quot;light&quot;))document.body.classList.add(&quot;light&quot;);
+let t=0,speed=0.5,playing=true,last=null,hold=0;
+const DUR=3.2;
+const scrub=document.getElementById(&quot;scrub&quot;);
+function frame(ts){
+  if(last!==null&amp;&amp;playing){const dt=(ts-last)/1000;
+    if(hold&gt;0){hold-=dt;if(hold&lt;=0)t=0;} else {t+=dt*speed/DUR;if(t&gt;=1){t=1;hold=1.0;}}}
+  last=ts;draw(t);scrub.value=Math.round(t*1000);requestAnimationFrame(frame);
+}
+if(q.has(&quot;t&quot;)){document.body.classList.add(&quot;still&quot;);t=+q.get(&quot;t&quot;);playing=false;draw(t);}
+else requestAnimationFrame(frame);
+
+const playBtn=document.getElementById(&quot;play&quot;);
+const setPlay=v=&gt;{playing=v;playBtn.textContent=v?&quot;一時停止&quot;:&quot;再生&quot;;playBtn.classList.toggle(&quot;on&quot;,v);};
+playBtn.onclick=()=&gt;setPlay(!playing);
+document.querySelectorAll(&quot;[data-sp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{speed=+b.dataset.sp;document.querySelectorAll(&quot;[data-sp]&quot;).forEach(x=&gt;x.classList.toggle(&quot;on&quot;,x===b));});
+document.querySelectorAll(&quot;[data-go]&quot;).forEach(b=&gt;b.onclick=()=&gt;{t=+b.dataset.go;hold=0;setPlay(false);});
+scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
+const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
+tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgCross&quot;,v=&gt;showCross=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
+&lt;/script&gt;
+&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;flat&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
+addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section><section id="slope" class="part"><div class="ph"><span class="tag">傾斜版</span><span class="lead">マウンドでは、ベース方向の力を傾斜と指の蓋が生みます。エネルギーは下から上のままです。</span></div><iframe data-grf="slope" title="傾斜版" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow, noarchive&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;地面反力を上半身へ｜傾斜版（動く図）&lt;/title&gt;
+&lt;style&gt;
+  :root{--bg:#0a1830;--panel:#0c1d3a;--line:#1d3560;--gold:#e0b040;--red:#ff6b5e;--sky:#6fc3ff;--text:#eef2f9;--mute:#8fa3c4;--body:#eef2f9;--ground:#3a5583;}
+  body.light{--bg:#ffffff;--panel:#ffffff;--line:#d9dee6;--gold:#c99a1e;--red:#d9463b;--sky:#2f7fc4;--text:#13233f;--mute:#5d6b82;--body:#13233f;--ground:#9aa6b8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Yu Gothic&quot;,sans-serif;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px;color:var(--gold)}
+  .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+  .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grp .lb{font-size:12px;color:var(--mute);margin-right:2px}
+  button{background:#16305c;color:var(--text);border:1px solid #2b4a7c;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#1d3d74}
+  button.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+  input[type=range]{width:260px;accent-color:var(--gold)}
+  .scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+  svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;opacity:.45;transition:opacity .2s}
+  .step.on{opacity:1;border-color:var(--gold)}
+  .step b{color:var(--gold);display:block;font-size:14px}
+  .note{color:var(--mute);font-size:12px;margin-top:14px}
+  /* 静止コマ（教科書用） */
+  body.still .wrap{padding:0;max-width:none}
+  body.still h1,body.still .sub,body.still .ctrl,body.still .steps,body.still .note{display:none}
+  body.still .scene{border:none;border-radius:0;padding:0}
+  @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;地面反力を、上半身のエネルギーへ&lt;span style=&quot;font-size:15px;color:var(--mute);font-weight:400&quot;&gt;　傾斜版&lt;/span&gt;&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;一塁側から見た図（右投げ）。軸足 → 踏み込み足 → 上半身のしなり → リリースの順に、エネルギーの受け渡しを示します。地面はマウンドの傾斜つきで、踏み込み足はプレートより低い位置に着きます。動きは模式図で、角度や位置は基準値ではありません。&lt;/p&gt;
+
+  &lt;div class=&quot;ctrl&quot;&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;button id=&quot;play&quot; class=&quot;on&quot;&gt;一時停止&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;速さ&lt;/span&gt;
+      &lt;button data-sp=&quot;0.25&quot;&gt;0.25倍&lt;/button&gt;&lt;button data-sp=&quot;0.5&quot; class=&quot;on&quot;&gt;0.5倍&lt;/button&gt;&lt;button data-sp=&quot;1&quot;&gt;1倍&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;場面&lt;/span&gt;
+      &lt;button data-go=&quot;0.30&quot;&gt;① 軸足&lt;/button&gt;&lt;button data-go=&quot;0.50&quot;&gt;② 着地&lt;/button&gt;&lt;button data-go=&quot;0.66&quot;&gt;③ しなり&lt;/button&gt;&lt;button data-go=&quot;0.80&quot;&gt;④ リリース&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;位置&lt;/span&gt;&lt;input id=&quot;scrub&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;表示&lt;/span&gt;&lt;button id=&quot;tgArrow&quot; class=&quot;on&quot;&gt;力の矢印&lt;/button&gt;&lt;button id=&quot;tgPath&quot; class=&quot;on&quot;&gt;ボールの通り道&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;scene&quot;&gt;
+    &lt;svg id=&quot;svg&quot; viewBox=&quot;150 60 640 450&quot; aria-label=&quot;地面反力と上半身の動く図&quot;&gt;
+      &lt;defs&gt;
+        &lt;filter id=&quot;glow&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3&quot; result=&quot;b&quot;/&gt;&lt;feMerge&gt;&lt;feMergeNode in=&quot;b&quot;/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;
+        &lt;marker id=&quot;ahR&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--red)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahS&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--sky)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahG&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--gold)&quot;/&gt;&lt;/marker&gt;
+      &lt;/defs&gt;
+      &lt;polygon points=&quot;150,440 330,440 790,480 790,510 150,510&quot; fill=&quot;var(--ground)&quot; fill-opacity=&quot;.12&quot;/&gt;
+      &lt;polyline points=&quot;150,440 330,440 790,480&quot; fill=&quot;none&quot; stroke=&quot;var(--ground)&quot; stroke-width=&quot;3&quot;/&gt;
+      &lt;text x=&quot;420&quot; y=&quot;480&quot; font-size=&quot;13&quot; fill=&quot;var(--mute)&quot;&gt;マウンドの傾斜&lt;/text&gt;
+      &lt;text x=&quot;775&quot; y=&quot;500&quot; text-anchor=&quot;end&quot; font-size=&quot;13&quot; fill=&quot;var(--mute)&quot;&gt;捕手方向 →&lt;/text&gt;
+      &lt;g id=&quot;path&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;fig&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;energy&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;arrows&quot;&gt;&lt;/g&gt;
+      &lt;text id=&quot;phase&quot; x=&quot;165&quot; y=&quot;90&quot; font-size=&quot;20&quot; font-weight=&quot;700&quot; fill=&quot;var(--gold)&quot;&gt;&lt;/text&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;steps&quot;&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;0&quot;&gt;&lt;b&gt;① 軸足&lt;/b&gt;軸足の反力を、斜め上（捕手方向）へ向けて出力します。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;1&quot;&gt;&lt;b&gt;② 着地&lt;/b&gt;踏み込み足を、真上から地面に圧をかけるように着きます。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;2&quot;&gt;&lt;b&gt;③ しなり&lt;/b&gt;もらった地面反力が下から上へ伝わり、上半身がしなります。ボールは2→3を通ります。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;3&quot;&gt;&lt;b&gt;④ リリース&lt;/b&gt;下から上、内から外へ、エネルギーを使い切ってリリースします。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;数字1〜4は、投球の原則Bの「ボールが通る4つの点」（1 グラブ／2 ボトム／3 後頭部付近／4 リリース位置）。外旋（しなり）は入れにいくものではなく、反力を受け取った結果として起こります。この図は部分練習で形を確かめるためのもので、試合で動作を意識するためのものではありません。&lt;br&gt;体修塾BCA&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// ---- 関節の位置（キーフレーム） SVG座標・x＝捕手方向 ----
+const KT=[0,0.30,0.50,0.66,0.80,1.0];
+const K={
+ bf:[[300,440],[300,440],[312,440],[345,441],[392,442],[405,378]],
+ bk:[[312,372],[332,384],[352,408],[392,418],[425,408],[445,402]],
+ pv:[[300,302],[360,320],[410,350],[450,361],[472,366],[490,376]],
+ fk:[[346,292],[422,346],[470,388],[495,402],[505,408],[510,412]],
+ ff:[[334,360],[470,420],[520,457],[520,457],[520,457],[520,457]],
+ ch:[[292,200],[336,224],[396,256],[468,266],[520,288],[555,328]],
+ hd:[[287,164],[327,189],[391,221],[482,232],[542,259],[582,308]],
+ re:[[322,262],[312,282],[350,278],[462,254],[566,280],[562,376]],
+ rh:[[340,262],[286,322],[318,238],[430,220],[612,268],[532,418]],
+ ge:[[350,282],[386,216],[450,256],[505,286],[500,318],[522,348]],
+ gh:[[342,260],[422,214],[482,266],[490,308],[480,318],[496,338]],
+};
+// 4つの点（ボールの位置）
+const PT=[{t:0.06,n:1,lb:&quot;グラブ&quot;},{t:0.30,n:2,lb:&quot;ボトム&quot;},{t:0.66,n:3,lb:&quot;後頭部付近&quot;},{t:0.80,n:4,lb:&quot;リリース&quot;}];
+
+function cr(p0,p1,p2,p3,u){const u2=u*u,u3=u2*u;return 0.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);}
+function pos(j,t){
+  const A=K[j];let i=0;while(i&lt;KT.length-2&amp;&amp;t&gt;KT[i+1])i++;
+  const u=(t-KT[i])/(KT[i+1]-KT[i]);
+  const g=k=&gt;A[Math.max(0,Math.min(A.length-1,k))];
+  return [0,1].map(d=&gt;cr(g(i-1)[d],g(i)[d],g(i+1)[d],g(i+2)[d],u));
+}
+const S=(tag,a)=&gt;{const e=document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,tag);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const seg=(a,b,w,c,op=1)=&gt;S(&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,&quot;stroke-width&quot;:w,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;stroke-opacity&quot;:op});
+const fade=(t,a,b,f=0.04)=&gt;Math.max(0,Math.min(1,(t-a)/f,(b-t)/f));
+
+let showArrow=true,showPath=true;
+function draw(t){
+  const P={};for(const j in K)P[j]=pos(j,t);
+  // ボールを持つ手：グラブから出るまではグラブと一緒
+  const fig=document.getElementById(&quot;fig&quot;);fig.innerHTML=&quot;&quot;;
+  const bodyC=&quot;var(--body)&quot;;
+  // 奥側（グラブ腕）は薄く
+  fig.append(seg(P.ch,P.ge,9,bodyC,.35),seg(P.ge,P.gh,8,bodyC,.35));
+  fig.append(S(&quot;circle&quot;,{cx:P.gh[0],cy:P.gh[1],r:9,fill:&quot;var(--mute)&quot;,&quot;fill-opacity&quot;:.6}));
+  fig.append(seg(P.bf,P.bk,11,bodyC,.55),seg(P.bk,P.pv,12,bodyC,.55));       // 軸足（奥）
+  fig.append(seg(P.pv,P.ch,16,bodyC));                                         // 体幹
+  fig.append(seg(P.pv,P.fk,12,bodyC),seg(P.fk,P.ff,11,bodyC));                 // 踏み込み足
+  fig.append(seg(P.ff,[P.ff[0]+22,P.ff[1]],8,bodyC),seg(P.bf,[P.bf[0]+20,P.bf[1]],8,bodyC,.55));
+  fig.append(S(&quot;circle&quot;,{cx:P.hd[0],cy:P.hd[1],r:19,fill:&quot;none&quot;,stroke:bodyC,&quot;stroke-width&quot;:5}));
+  fig.append(S(&quot;circle&quot;,{cx:P.pv[0],cy:P.pv[1],r:8,fill:bodyC}));
+  fig.append(seg(P.ch,P.re,10,bodyC),seg(P.re,P.rh,9,bodyC));                  // 投球腕（手前）
+  fig.append(S(&quot;circle&quot;,{cx:P.rh[0],cy:P.rh[1],r:8,fill:&quot;#fff&quot;,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:2}));
+
+  // ボールの通り道と4つの点
+  const pg=document.getElementById(&quot;path&quot;);pg.innerHTML=&quot;&quot;;
+  if(showPath){
+    let d=&quot;&quot;;for(let s=0.06;s&lt;=0.80;s+=0.01){const q=pos(&quot;rh&quot;,s);d+=(d?&quot;L&quot;:&quot;M&quot;)+q[0].toFixed(1)+&quot;,&quot;+q[1].toFixed(1);}
+    pg.append(S(&quot;path&quot;,{d,fill:&quot;none&quot;,stroke:&quot;var(--mute)&quot;,&quot;stroke-width&quot;:2,&quot;stroke-dasharray&quot;:&quot;5 6&quot;,&quot;stroke-opacity&quot;:.7}));
+    for(const p of PT){const q=pos(&quot;rh&quot;,p.t);const on=Math.abs(t-p.t)&lt;0.04;
+      pg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:13,fill:on?&quot;var(--gold)&quot;:&quot;var(--panel)&quot;,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:2}));
+      const tx=S(&quot;text&quot;,{x:q[0],y:q[1]+5,&quot;text-anchor&quot;:&quot;middle&quot;,&quot;font-size&quot;:14,&quot;font-weight&quot;:700,fill:on?&quot;#1a1405&quot;:&quot;var(--gold)&quot;});tx.textContent=p.n;pg.append(tx);}
+  }
+
+  // 力の矢印
+  const ag=document.getElementById(&quot;arrows&quot;);ag.innerHTML=&quot;&quot;;
+  if(showArrow){
+    const lbl=(x,y,s,c,o,anc=&quot;start&quot;)=&gt;{const e=S(&quot;text&quot;,{x,y,&quot;font-size&quot;:15,&quot;font-weight&quot;:700,fill:c,&quot;fill-opacity&quot;:o,&quot;text-anchor&quot;:anc});e.textContent=s;return e;};
+    let o=fade(t,0.04,0.46,0.06);
+    if(o&gt;0){const b=P.bf;ag.append(S(&quot;line&quot;,{x1:b[0]-10,y1:b[1]-4,x2:b[0]+70,y2:b[1]-70,stroke:&quot;var(--sky)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahS)&quot;}));
+      ag.append(lbl(b[0]-120,b[1]-80,&quot;軸足の反力：斜め上へ&quot;,&quot;var(--sky)&quot;,o));}
+    o=fade(t,0.43,0.60,0.04);
+    if(o&gt;0){const f=P.ff;ag.append(S(&quot;line&quot;,{x1:f[0]+8,y1:f[1]-120,x2:f[0]+8,y2:f[1]-62,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahR)&quot;}));
+      ag.append(lbl(f[0]+24,f[1]-98,&quot;真上から地面に圧&quot;,&quot;var(--red)&quot;,o));}
+    o=fade(t,0.50,0.74,0.05);
+    if(o&gt;0){const f=P.ff;ag.append(S(&quot;line&quot;,{x1:f[0]+44,y1:f[1]+2,x2:f[0]+44,y2:f[1]-56,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahG)&quot;}));
+      ag.append(lbl(f[0]+56,f[1]-20,&quot;地面反力をもらう&quot;,&quot;var(--gold)&quot;,o));}
+    o=fade(t,0.60,0.86,0.05);
+    if(o&gt;0){ag.append(lbl(P.rh[0],P.rh[1]-30,&quot;下から上・内から外へ&quot;,&quot;var(--gold)&quot;,o,&quot;middle&quot;));}
+  }
+
+  // エネルギーの流れ：踏み込み足 → 膝 → 骨盤 → 胸 → 肘 → 手
+  const eg=document.getElementById(&quot;energy&quot;);eg.innerHTML=&quot;&quot;;
+  const chain=[P.ff,P.fk,P.pv,P.ch,P.re,P.rh];
+  const L=[0];for(let i=1;i&lt;chain.length;i++)L.push(L[i-1]+Math.hypot(chain[i][0]-chain[i-1][0],chain[i][1]-chain[i-1][1]));
+  const at=s=&gt;{const d=s*L[L.length-1];let i=1;while(i&lt;L.length-1&amp;&amp;L[i]&lt;d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1);return [chain[i-1][0]+(chain[i][0]-chain[i-1][0])*u,chain[i-1][1]+(chain[i][1]-chain[i-1][1])*u];};
+  for(let k=0;k&lt;7;k++){
+    const s=(t-0.50)/0.30-k*0.09;
+    if(s&gt;0&amp;&amp;s&lt;1){const q=at(s);eg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:9-k*0.7,fill:&quot;var(--gold)&quot;,&quot;fill-opacity&quot;:0.95-k*0.1,filter:&quot;url(#glow)&quot;}));}
+  }
+
+  // 場面の表示
+  const st=t&lt;0.42?0:t&lt;0.58?1:t&lt;0.73?2:3;
+  document.getElementById(&quot;phase&quot;).textContent=[&quot;① 軸足&quot;,&quot;② 着地&quot;,&quot;③ しなり&quot;,&quot;④ リリース&quot;][st];
+  document.querySelectorAll(&quot;.step&quot;).forEach(e=&gt;e.classList.toggle(&quot;on&quot;,+e.dataset.s===st));
+}
+
+// ---- 再生 ----
+const q=new URLSearchParams(location.search);
+if(q.has(&quot;light&quot;))document.body.classList.add(&quot;light&quot;);
+let t=0,speed=0.5,playing=true,last=null,hold=0;
+const DUR=3.2;
+const scrub=document.getElementById(&quot;scrub&quot;);
+function frame(ts){
+  if(last!==null&amp;&amp;playing){const dt=(ts-last)/1000;
+    if(hold&gt;0){hold-=dt;if(hold&lt;=0)t=0;} else {t+=dt*speed/DUR;if(t&gt;=1){t=1;hold=1.0;}}}
+  last=ts;draw(t);scrub.value=Math.round(t*1000);requestAnimationFrame(frame);
+}
+if(q.has(&quot;t&quot;)){document.body.classList.add(&quot;still&quot;);t=+q.get(&quot;t&quot;);playing=false;draw(t);}
+else requestAnimationFrame(frame);
+
+const playBtn=document.getElementById(&quot;play&quot;);
+const setPlay=v=&gt;{playing=v;playBtn.textContent=v?&quot;一時停止&quot;:&quot;再生&quot;;playBtn.classList.toggle(&quot;on&quot;,v);};
+playBtn.onclick=()=&gt;setPlay(!playing);
+document.querySelectorAll(&quot;[data-sp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{speed=+b.dataset.sp;document.querySelectorAll(&quot;[data-sp]&quot;).forEach(x=&gt;x.classList.toggle(&quot;on&quot;,x===b));});
+document.querySelectorAll(&quot;[data-go]&quot;).forEach(b=&gt;b.onclick=()=&gt;{t=+b.dataset.go;hold=0;setPlay(false);});
+scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
+const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
+tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
+&lt;/script&gt;
+&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;slope&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
+addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section><section id="ng" class="part ng"><div class="ph"><span class="tag">NG版</span><span class="lead">着地で下方向へエネルギーを生むと、流れから外れ、腕が頑張り、怪我につながります。</span></div><iframe data-grf="ng" title="NG版" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow, noarchive&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;NG：着地で下方向へエネルギーを生む（動く図）&lt;/title&gt;
+&lt;style&gt;
+  :root{--bg:#0a1830;--panel:#0c1d3a;--line:#1d3560;--gold:#e0b040;--red:#ff6b5e;--sky:#6fc3ff;--text:#eef2f9;--mute:#8fa3c4;--body:#eef2f9;--ground:#3a5583;}
+  body.light{--bg:#ffffff;--panel:#ffffff;--line:#d9dee6;--gold:#c99a1e;--red:#d9463b;--sky:#2f7fc4;--text:#13233f;--mute:#5d6b82;--body:#13233f;--ground:#9aa6b8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:&quot;Hiragino Sans&quot;,&quot;Hiragino Kaku Gothic ProN&quot;,&quot;Yu Gothic&quot;,sans-serif;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px;color:var(--gold)}
+  .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+  .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grp .lb{font-size:12px;color:var(--mute);margin-right:2px}
+  button{background:#16305c;color:var(--text);border:1px solid #2b4a7c;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#1d3d74}
+  button.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+  input[type=range]{width:260px;accent-color:var(--gold)}
+  .scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+  svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;opacity:.45;transition:opacity .2s}
+  .step.on{opacity:1;border-color:var(--gold)}
+  .step b{color:var(--gold);display:block;font-size:14px}
+  .note{color:var(--mute);font-size:12px;margin-top:14px}
+  /* 静止コマ（教科書用） */
+  body.still .wrap{padding:0;max-width:none}
+  body.still h1,body.still .sub,body.still .ctrl,body.still .steps,body.still .note{display:none}
+  body.still .scene{border:none;border-radius:0;padding:0}
+  @media (max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;h1&gt;&lt;span style=&quot;color:var(--red)&quot;&gt;NG&lt;/span&gt;　踏み込み足の着地で、下方向へエネルギーを生む&lt;/h1&gt;
+  &lt;p class=&quot;sub&quot;&gt;一塁側から見た図（右投げ）。エネルギーは、どこまでいっても下から上です。ところが、踏み込み足がついたときに&lt;b&gt;下方向へのエネルギー&lt;/b&gt;を生んでいる選手が多くいます。この図はそのNG動作です。&lt;b&gt;エネルギーの流れから外れ、腕が頑張ることになり、怪我につながります。&lt;/b&gt;「平地版」「傾斜版」と見比べてください。動きは模式図で、角度や位置は基準値ではありません。&lt;/p&gt;
+
+  &lt;div class=&quot;ctrl&quot;&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;button id=&quot;play&quot; class=&quot;on&quot;&gt;一時停止&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;速さ&lt;/span&gt;
+      &lt;button data-sp=&quot;0.25&quot;&gt;0.25倍&lt;/button&gt;&lt;button data-sp=&quot;0.5&quot; class=&quot;on&quot;&gt;0.5倍&lt;/button&gt;&lt;button data-sp=&quot;1&quot;&gt;1倍&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;場面&lt;/span&gt;
+      &lt;button data-go=&quot;0.30&quot;&gt;① 軸足&lt;/button&gt;&lt;button data-go=&quot;0.50&quot;&gt;② 着地&lt;/button&gt;&lt;button data-go=&quot;0.66&quot;&gt;③ 下へ&lt;/button&gt;&lt;button data-go=&quot;0.80&quot;&gt;④ リリース&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;位置&lt;/span&gt;&lt;input id=&quot;scrub&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grp&quot;&gt;&lt;span class=&quot;lb&quot;&gt;表示&lt;/span&gt;&lt;button id=&quot;tgArrow&quot; class=&quot;on&quot;&gt;力の矢印&lt;/button&gt;&lt;button id=&quot;tgPath&quot; class=&quot;on&quot;&gt;ボールの通り道&lt;/button&gt;&lt;button id=&quot;tgCross&quot; class=&quot;on&quot;&gt;エネルギーの向き&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;scene&quot;&gt;
+    &lt;svg id=&quot;svg&quot; viewBox=&quot;150 60 640 430&quot; aria-label=&quot;地面反力と上半身の動く図&quot;&gt;
+      &lt;defs&gt;
+        &lt;filter id=&quot;glow&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3&quot; result=&quot;b&quot;/&gt;&lt;feMerge&gt;&lt;feMergeNode in=&quot;b&quot;/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;
+        &lt;marker id=&quot;ahR&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--red)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahS&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--sky)&quot;/&gt;&lt;/marker&gt;
+        &lt;marker id=&quot;ahG&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;5&quot; markerHeight=&quot;5&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;var(--gold)&quot;/&gt;&lt;/marker&gt;
+      &lt;/defs&gt;
+      &lt;line x1=&quot;150&quot; y1=&quot;440&quot; x2=&quot;790&quot; y2=&quot;440&quot; stroke=&quot;var(--ground)&quot; stroke-width=&quot;3&quot;/&gt;
+      &lt;text x=&quot;770&quot; y=&quot;465&quot; text-anchor=&quot;end&quot; font-size=&quot;13&quot; fill=&quot;var(--mute)&quot;&gt;捕手方向 →&lt;/text&gt;
+      &lt;g id=&quot;path&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;fig&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;energy&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;arrows&quot;&gt;&lt;/g&gt;
+      &lt;g id=&quot;cross&quot;&gt;&lt;/g&gt;
+      &lt;text id=&quot;phase&quot; x=&quot;165&quot; y=&quot;90&quot; font-size=&quot;20&quot; font-weight=&quot;700&quot; fill=&quot;var(--gold)&quot;&gt;&lt;/text&gt;
+      &lt;text x=&quot;775&quot; y=&quot;90&quot; text-anchor=&quot;end&quot; font-size=&quot;22&quot; font-weight=&quot;900&quot; fill=&quot;var(--red)&quot;&gt;NG&lt;/text&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;steps&quot;&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;0&quot;&gt;&lt;b&gt;① 軸足&lt;/b&gt;軸足の反力を、斜め上（捕手方向）へ向けて出力します。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;1&quot;&gt;&lt;b&gt;② 着地&lt;/b&gt;踏み込み足がついたとき、体が下へ向かい始めます。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;2&quot;&gt;&lt;b&gt;③ 下へ&lt;/b&gt;膝が前に折れ、上半身が下へ突っ込みます。エネルギーが下方向へ向かい、地面からの反力を上へ使えません。&lt;/div&gt;
+    &lt;div class=&quot;step&quot; data-s=&quot;3&quot;&gt;&lt;b&gt;④ リリース&lt;/b&gt;エネルギーが下へ逃げ、本来のリリース位置（4）へ向かいません。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;note&quot;&gt;数字1〜4は、投球の原則Bの「ボールが通る4つの点」（1 グラブ／2 ボトム／3 後頭部付近／4 リリース位置）。点線の丸は「平地版」のリリース位置です。ベース方向（下方向）への力は、体で作るものではありません。マウンドの傾斜と、ボールが体の中心から離れるエネルギーに指で蓋をすることでかかります。この図は部分練習で形を確かめるためのもので、試合で動作を意識するためのものではありません。&lt;br&gt;体修塾BCA&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// ---- 関節の位置（キーフレーム） SVG座標・x＝捕手方向 ----
+const KT=[0,0.30,0.50,0.66,0.80,1.0];
+const K={
+ bf:[[300,440],[300,440],[312,440],[360,436],[395,422],[420,352]],
+ bk:[[312,372],[332,384],[352,398],[410,400],[432,408],[452,398]],
+ pv:[[300,302],[360,320],[410,334],[462,352],[482,362],[496,370]],
+ fk:[[346,292],[422,346],[470,372],[520,382],[532,390],[540,394]],
+ ff:[[334,360],[470,412],[520,440],[520,440],[520,440],[520,440]],
+ ch:[[292,200],[336,224],[396,240],[522,262],[562,300],[586,336]],
+ hd:[[287,164],[327,189],[391,205],[555,240],[592,266],[622,328]],
+ re:[[322,262],[312,282],[350,262],[500,232],[606,300],[596,382]],
+ rh:[[340,262],[286,322],[318,222],[468,212],[650,322],[566,416]],
+ ge:[[350,282],[386,216],[450,240],[548,290],[562,342],[576,362]],
+ gh:[[342,260],[422,214],[482,250],[540,320],[540,352],[556,376]],
+};
+// 4つの点（ボールの位置）
+const PT=[{t:0.06,n:1,lb:&quot;グラブ&quot;},{t:0.30,n:2,lb:&quot;ボトム&quot;},{t:0.66,n:3,lb:&quot;後頭部付近&quot;},{t:0.80,n:4,lb:&quot;リリース&quot;}];
+
+function cr(p0,p1,p2,p3,u){const u2=u*u,u3=u2*u;return 0.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);}
+function pos(j,t){
+  const A=K[j];let i=0;while(i&lt;KT.length-2&amp;&amp;t&gt;KT[i+1])i++;
+  const u=(t-KT[i])/(KT[i+1]-KT[i]);
+  const g=k=&gt;A[Math.max(0,Math.min(A.length-1,k))];
+  return [0,1].map(d=&gt;cr(g(i-1)[d],g(i)[d],g(i+1)[d],g(i+2)[d],u));
+}
+const S=(tag,a)=&gt;{const e=document.createElementNS(&quot;http://www.w3.org/2000/svg&quot;,tag);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const seg=(a,b,w,c,op=1)=&gt;S(&quot;line&quot;,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,&quot;stroke-width&quot;:w,&quot;stroke-linecap&quot;:&quot;round&quot;,&quot;stroke-opacity&quot;:op});
+const fade=(t,a,b,f=0.04)=&gt;Math.max(0,Math.min(1,(t-a)/f,(b-t)/f));
+
+let showArrow=true,showPath=true,showCross=true;
+function draw(t){
+  const P={};for(const j in K)P[j]=pos(j,t);
+  // ボールを持つ手：グラブから出るまではグラブと一緒
+  const fig=document.getElementById(&quot;fig&quot;);fig.innerHTML=&quot;&quot;;
+  const bodyC=&quot;var(--body)&quot;;
+  // 奥側（グラブ腕）は薄く
+  fig.append(seg(P.ch,P.ge,9,bodyC,.35),seg(P.ge,P.gh,8,bodyC,.35));
+  fig.append(S(&quot;circle&quot;,{cx:P.gh[0],cy:P.gh[1],r:9,fill:&quot;var(--mute)&quot;,&quot;fill-opacity&quot;:.6}));
+  fig.append(seg(P.bf,P.bk,11,bodyC,.55),seg(P.bk,P.pv,12,bodyC,.55));       // 軸足（奥）
+  fig.append(seg(P.pv,P.ch,16,bodyC));                                         // 体幹
+  fig.append(seg(P.pv,P.fk,12,bodyC),seg(P.fk,P.ff,11,bodyC));                 // 踏み込み足
+  fig.append(seg(P.ff,[P.ff[0]+22,P.ff[1]],8,bodyC),seg(P.bf,[P.bf[0]+20,P.bf[1]],8,bodyC,.55));
+  fig.append(S(&quot;circle&quot;,{cx:P.hd[0],cy:P.hd[1],r:19,fill:&quot;none&quot;,stroke:bodyC,&quot;stroke-width&quot;:5}));
+  fig.append(S(&quot;circle&quot;,{cx:P.pv[0],cy:P.pv[1],r:8,fill:bodyC}));
+  fig.append(seg(P.ch,P.re,10,bodyC),seg(P.re,P.rh,9,bodyC));                  // 投球腕（手前）
+  fig.append(S(&quot;circle&quot;,{cx:P.rh[0],cy:P.rh[1],r:8,fill:&quot;#fff&quot;,stroke:&quot;var(--red)&quot;,&quot;stroke-width&quot;:2}));
+
+  // ボールの通り道と4つの点
+  const pg=document.getElementById(&quot;path&quot;);pg.innerHTML=&quot;&quot;;
+  if(showPath){
+    let d=&quot;&quot;;for(let s=0.06;s&lt;=0.80;s+=0.01){const q=pos(&quot;rh&quot;,s);d+=(d?&quot;L&quot;:&quot;M&quot;)+q[0].toFixed(1)+&quot;,&quot;+q[1].toFixed(1);}
+    pg.append(S(&quot;path&quot;,{d,fill:&quot;none&quot;,stroke:&quot;var(--mute)&quot;,&quot;stroke-width&quot;:2,&quot;stroke-dasharray&quot;:&quot;5 6&quot;,&quot;stroke-opacity&quot;:.7}));
+    for(const p of PT){const q=pos(&quot;rh&quot;,p.t);const on=Math.abs(t-p.t)&lt;0.04;
+      pg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:13,fill:on?&quot;var(--gold)&quot;:&quot;var(--panel)&quot;,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:2}));
+      const tx=S(&quot;text&quot;,{x:q[0],y:q[1]+5,&quot;text-anchor&quot;:&quot;middle&quot;,&quot;font-size&quot;:14,&quot;font-weight&quot;:700,fill:on?&quot;#1a1405&quot;:&quot;var(--gold)&quot;});tx.textContent=p.n;pg.append(tx);}
+  }
+
+  // 力の矢印
+  const ag=document.getElementById(&quot;arrows&quot;);ag.innerHTML=&quot;&quot;;
+  if(showArrow){
+    const lbl=(x,y,s,c,o,anc=&quot;start&quot;)=&gt;{const e=S(&quot;text&quot;,{x,y,&quot;font-size&quot;:15,&quot;font-weight&quot;:700,fill:c,&quot;fill-opacity&quot;:o,&quot;text-anchor&quot;:anc});e.textContent=s;return e;};
+    let o=fade(t,0.04,0.46,0.06);
+    if(o&gt;0){const b=P.bf;ag.append(S(&quot;line&quot;,{x1:b[0]-10,y1:b[1]-4,x2:b[0]+70,y2:b[1]-70,stroke:&quot;var(--sky)&quot;,&quot;stroke-width&quot;:6,&quot;stroke-opacity&quot;:o,&quot;marker-end&quot;:&quot;url(#ahS)&quot;}));
+      ag.append(lbl(b[0]-120,b[1]-80,&quot;軸足の反力：斜め上へ&quot;,&quot;var(--sky)&quot;,o));}
+    o=fade(t,0.56,0.92,0.05);
+    if(o&gt;0){const k=P.fk;ag.append(lbl(k[0]+22,k[1]+4,&quot;膝が前に折れる&quot;,&quot;var(--red)&quot;,o));}
+    o=fade(t,0.60,0.74,0.04);
+    if(o&gt;0){ag.append(lbl(P.rh[0],P.rh[1]-30,&quot;エネルギーが下へ逃げる&quot;,&quot;var(--red)&quot;,o,&quot;middle&quot;));}
+  }
+
+  // エネルギーの流れ：踏み込み足 → 膝 → 骨盤 → 胸 → 肘 → 手
+  const eg=document.getElementById(&quot;energy&quot;);eg.innerHTML=&quot;&quot;;
+  const chain=[P.rh,P.re,P.ch,P.pv,P.fk,P.ff];  // NG：上から下へ流れる
+  const L=[0];for(let i=1;i&lt;chain.length;i++)L.push(L[i-1]+Math.hypot(chain[i][0]-chain[i-1][0],chain[i][1]-chain[i-1][1]));
+  const at=s=&gt;{const d=s*L[L.length-1];let i=1;while(i&lt;L.length-1&amp;&amp;L[i]&lt;d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1);return [chain[i-1][0]+(chain[i][0]-chain[i-1][0])*u,chain[i-1][1]+(chain[i][1]-chain[i-1][1])*u];};
+  for(let k=0;k&lt;7;k++){
+    const s=(t-0.50)/0.30-k*0.09;
+    if(s&gt;0&amp;&amp;s&lt;1){const q=at(s);eg.append(S(&quot;circle&quot;,{cx:q[0],cy:q[1],r:9-k*0.7,fill:&quot;var(--red)&quot;,&quot;fill-opacity&quot;:0.95-k*0.1,filter:&quot;url(#glow)&quot;}));}
+  }
+
+  // NG：2から出たエネルギーが、下方向へ曲がる。本来の4（点線）へは向かわない
+  const cg=document.getElementById(&quot;cross&quot;);cg.innerHTML=&quot;&quot;;
+  const oc=fade(t,0.44,2,0.06);
+  if(showCross&amp;&amp;oc&gt;0){
+    const A=pos(&quot;rh&quot;,0.30),C3=pos(&quot;rh&quot;,0.66),G4=[608,172];   // 2・3・本来の4（股関節を曲げない版）
+    const g=S(&quot;g&quot;,{opacity:oc});
+    // 本来のリリース位置（点線の丸）
+    g.append(S(&quot;circle&quot;,{cx:G4[0],cy:G4[1],r:15,fill:&quot;none&quot;,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:2,&quot;stroke-dasharray&quot;:&quot;4 4&quot;}));
+    const tx=S(&quot;text&quot;,{x:G4[0],y:G4[1]-24,&quot;text-anchor&quot;:&quot;middle&quot;,&quot;font-size&quot;:13,fill:&quot;var(--mute)&quot;});tx.textContent=&quot;本来の4&quot;;g.append(tx);
+    // 2 → 3の向きの矢印（途中まで）
+    const X=[A[0]+(C3[0]-A[0])*0.78,A[1]+(C3[1]-A[1])*0.78];
+    g.append(S(&quot;line&quot;,{x1:A[0],y1:A[1],x2:X[0],y2:X[1],stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:5,&quot;stroke-linecap&quot;:&quot;round&quot;}));
+    // そこから下方向（ベース方向・地面）へ曲がる大きな矢印
+    const D=[640,404];
+    const bx=D[0]-X[0],by=D[1]-X[1],L=Math.hypot(bx,by),ux=bx/L,uy=by/L,nx=-uy,ny=ux;
+    const H=[D[0]-ux*16,D[1]-uy*16],w0=3,w1=11,hw=24;
+    const pts=[[X[0]+nx*w0,X[1]+ny*w0],[H[0]+nx*w1,H[1]+ny*w1],[H[0]+nx*hw,H[1]+ny*hw],[D[0]+ux*22,D[1]+uy*22],[H[0]-nx*hw,H[1]-ny*hw],[H[0]-nx*w1,H[1]-ny*w1],[X[0]-nx*w0,X[1]-ny*w0]];
+    g.append(S(&quot;polygon&quot;,{points:pts.map(q=&gt;q.join(&quot;,&quot;)).join(&quot; &quot;),fill:&quot;var(--red)&quot;,&quot;fill-opacity&quot;:.85}));
+    const t2=S(&quot;text&quot;,{x:D[0]+40,y:D[1]+28,&quot;text-anchor&quot;:&quot;end&quot;,&quot;font-size&quot;:15,&quot;font-weight&quot;:700,fill:&quot;var(--red)&quot;});t2.textContent=&quot;下方向のエネルギー&quot;;g.append(t2);
+    // 本来の向き（点線）
+    g.append(S(&quot;line&quot;,{x1:X[0],y1:X[1],x2:G4[0]-16,y2:G4[1]+2,stroke:&quot;var(--gold)&quot;,&quot;stroke-width&quot;:3,&quot;stroke-dasharray&quot;:&quot;6 6&quot;,&quot;stroke-opacity&quot;:.7}));
+    cg.append(g);
+  }
+
+  // 場面の表示
+  const st=t&lt;0.42?0:t&lt;0.58?1:t&lt;0.73?2:3;
+  document.getElementById(&quot;phase&quot;).textContent=[&quot;① 軸足&quot;,&quot;② 着地&quot;,&quot;③ 下へ&quot;,&quot;④ リリース&quot;][st];
+  document.querySelectorAll(&quot;.step&quot;).forEach(e=&gt;e.classList.toggle(&quot;on&quot;,+e.dataset.s===st));
+}
+
+// ---- 再生 ----
+const q=new URLSearchParams(location.search);
+if(q.has(&quot;light&quot;))document.body.classList.add(&quot;light&quot;);
+let t=0,speed=0.5,playing=true,last=null,hold=0;
+const DUR=3.2;
+const scrub=document.getElementById(&quot;scrub&quot;);
+function frame(ts){
+  if(last!==null&amp;&amp;playing){const dt=(ts-last)/1000;
+    if(hold&gt;0){hold-=dt;if(hold&lt;=0)t=0;} else {t+=dt*speed/DUR;if(t&gt;=1){t=1;hold=1.0;}}}
+  last=ts;draw(t);scrub.value=Math.round(t*1000);requestAnimationFrame(frame);
+}
+if(q.has(&quot;t&quot;)){document.body.classList.add(&quot;still&quot;);t=+q.get(&quot;t&quot;);playing=false;draw(t);}
+else requestAnimationFrame(frame);
+
+const playBtn=document.getElementById(&quot;play&quot;);
+const setPlay=v=&gt;{playing=v;playBtn.textContent=v?&quot;一時停止&quot;:&quot;再生&quot;;playBtn.classList.toggle(&quot;on&quot;,v);};
+playBtn.onclick=()=&gt;setPlay(!playing);
+document.querySelectorAll(&quot;[data-sp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{speed=+b.dataset.sp;document.querySelectorAll(&quot;[data-sp]&quot;).forEach(x=&gt;x.classList.toggle(&quot;on&quot;,x===b));});
+document.querySelectorAll(&quot;[data-go]&quot;).forEach(b=&gt;b.onclick=()=&gt;{t=+b.dataset.go;hold=0;setPlay(false);});
+scrub.oninput=()=&gt;{t=scrub.value/1000;hold=0;setPlay(false);};
+const tg=(id,f)=&gt;{const b=document.getElementById(id);b.onclick=()=&gt;{b.classList.toggle(&quot;on&quot;);f(b.classList.contains(&quot;on&quot;));};};
+tg(&quot;tgArrow&quot;,v=&gt;showArrow=v);tg(&quot;tgCross&quot;,v=&gt;showCross=v);tg(&quot;tgPath&quot;,v=&gt;showPath=v);
+&lt;/script&gt;
+&lt;script&gt;(function(){function rs(){parent.postMessage({grf:&quot;ng&quot;,h:document.documentElement.scrollHeight},&quot;*&quot;);}
+addEventListener(&quot;load&quot;,rs);addEventListener(&quot;resize&quot;,rs);setTimeout(rs,300);})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<footer>体修塾BCA</footer>
+<script>
+addEventListener("message",e=>{const d=e.data;if(!d||!d.grf)return;
+  const f=document.querySelector('iframe[data-grf="'+d.grf+'"]');if(f)f.style.height=(d.h+4)+"px";});
+</script>
+</body>
+</html>
